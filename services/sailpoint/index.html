@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="gate-on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SailPoint Machine Identity &amp; AI Agent Governance — CLP</title>
-<meta name="description" content="Fixed-fee SailPoint engagements: Moveworks conversational access requests, CI/CD pipelines for IdentityIQ packages, CMDB as source of truth for ownership, Machine Identity Security, the ServiceNow SailPoint catalog item integration, and IdentityIQ to Identity Security Cloud migration.">
+<title>Which SailPoint do you run? — CLP</title>
+<meta name="description" content="Fixed-fee SailPoint engagements: ready-to-use SailPoint plugins for EmployeeWorks, a Docker/Podman package for IdentityIQ, CMDB as source of truth for ownership, Machine Identity Security, the ServiceNow SailPoint catalog item integration, and IdentityIQ to Identity Security Cloud migration.">
 <link rel="canonical" href="https://eberteogam.github.io/services/sailpoint/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!--suppress CssNoGenericFontName, CssUnusedSymbol -->
 <style>
   :root{
@@ -36,9 +36,8 @@
 
   header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,28,62,.84);backdrop-filter:blur(12px);z-index:50}
   .site-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
-  .wordmark{font-family:var(--display);font-weight:800;font-size:16px;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
-  .wordmark .sailmark{width:20px;height:20px;flex:0 0 auto}
-  .wordmark span{color:var(--muted);font-family:var(--mono);font-weight:400;font-size:11.5px}
+  .wordmark{font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:22px;line-height:1;color:#fff;text-decoration:none;letter-spacing:-.01em}
+  .wm-star{color:var(--blue2);font-size:.42em;margin-left:2px}
   nav.top{display:flex;gap:22px;align-items:center}
   nav.top a{font-size:14px;text-decoration:none;color:var(--muted)}
   nav.top a:hover{color:var(--text)}
@@ -70,6 +69,36 @@
   @media(max-width:560px){.bot-art{width:230px}}
 
   /* connection diagram — SailPoint hub */
+  /* first-screen license question; html.gate-on / html.lic-iiq / html.lic-isc are set in <head> */
+  .gate{display:none;min-height:calc(100vh - 51px);align-items:center;padding:60px 0}
+  html.gate-on .gate{display:flex}
+  html.gate-on main>section:not(.gate),html.gate-on footer.site,html.gate-on .clpbot-panel,html.gate-on .clpbot-fab{display:none!important}
+  html.lic-iiq [data-only="isc"],html.lic-isc [data-only="iiq"]{display:none!important}
+  html.lic-iiq .kit-filter{display:none}
+  .gate-in{width:100%;text-align:center}
+  .gate h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.02em}
+  .gate-sub{margin-top:14px;font-size:clamp(16px,1.6vw,19px);color:var(--dim)}
+  .gate-opts{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:18px;margin-top:40px}
+  .gate-opt{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 24px;border-radius:22px;border:1px solid var(--line2);background:var(--surface);color:var(--text);cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s}
+  .gate-opt:hover{border-color:var(--blue2);background:var(--surface2);transform:translateY(-2px)}
+  .gate-opt:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+  .gate-opt b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.2}
+  .gate-opt>span:last-child{font-size:14.5px;color:var(--muted)}
+  .gate-ico{width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(61,155,255,.12);border:1px solid rgba(61,155,255,.35)}
+  .gate-ico svg{width:28px;height:28px;fill:none;stroke:var(--blue2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:600px){.gate-opts{grid-template-columns:1fr}}
+  .lic-now{display:none;margin-bottom:14px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  html.lic-iiq .lic-now,html.lic-isc .lic-now{display:block}
+  .lic-now b{color:var(--text);font-weight:500}
+  .lic-now button{border:0;background:none;padding:0;font:inherit;color:var(--blue2);text-decoration:underline;cursor:pointer}
+  .demo-gif{margin:0}
+  .demo-gif img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .demo-plug{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;padding:12px 16px;border:1px dashed rgba(61,155,255,.45);border-radius:14px;background:rgba(61,155,255,.08)}
+  .demo-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .demo-plug code{font-family:var(--mono);font-size:14px;color:var(--text)}
+  .demo-src{font-size:13px;color:var(--blue2)}
+  .demo-plug .kit-counts{margin-left:auto}
+  #connects .map{max-width:760px;margin-top:28px}
   .map{position:relative;background:linear-gradient(rgba(9,34,72,.97),rgba(7,28,60,.97)) padding-box,var(--grad) border-box;border:1px solid transparent;border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 70px rgba(204,39,176,.14)}
   @keyframes pop{from{opacity:0;transform:scale(.55)}}
   @keyframes rowin{from{opacity:0;transform:translateX(-10px)}}
@@ -100,6 +129,94 @@
 
   /* coverage band — client quotes */
   .coverage{padding:60px 0 64px;border-top:1px solid var(--line)}
+  .van{position:relative;width:min(760px,100%);margin:0 auto 32px}
+  .van>img{display:block;width:100%;height:auto}
+  /* white decal over the van's side panel; percentages follow van.png */
+  .van-logos{position:absolute;left:37%;top:20%;width:36%;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;padding:0;border-radius:12px;background:#E52349}
+  .van-logos img{width:92%;height:auto;min-width:0;flex:0 0 auto}
+  .van-logos img+img{width:76%}
+  .sep{border:0;border-top:1px solid var(--line);margin:60px 0}
+  .van-title{max-width:720px;margin:0 0 22px;text-align:left;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.25;letter-spacing:-.01em}
+  /* SailPoint plugins + API collections (data from the ServiceNow plugins/marketplace catalog) */
+  .kit{margin-top:0;padding:26px 28px 28px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+  .kit-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px}
+  .kit-h{font-family:var(--display);font-weight:800;font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.015em}
+  .kit-tabs{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.2)}
+  .kit-tabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--dim);font-family:var(--display);font-weight:700;font-size:14.5px;cursor:pointer}
+  .kit-tabs button b{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px}
+  .kit-tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+  .kit-tabs button[aria-selected="true"] b{background:rgba(255,255,255,.22)}
+  .kit-tabs button:focus-visible,.kit-filter button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+  .kit-panel{margin-top:22px}
+  .kit-panel[hidden]{display:none}
+  .kit-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
+  .kit-filter{display:flex;flex-wrap:wrap;gap:8px}
+  .kit-filter button{padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--dim);font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer}
+  .kit-filter button:hover{border-color:var(--blue2);color:var(--text)}
+  .kit-filter button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+  .kit-addon{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--dim);cursor:pointer}
+  .kit-addon:hover{border-color:var(--blue2);color:var(--text)}
+  .kit-addon input{position:absolute;opacity:0;width:1px;height:1px}
+  .kit-box{width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1.5px solid var(--line2)}
+  .kit-box svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .kit-addon:has(input:checked){border-color:var(--blue2);background:rgba(61,155,255,.12);color:var(--text)}
+  .kit-addon:has(input:checked) .kit-box{background:var(--blue);border-color:var(--blue)}
+  .kit-addon:has(input:checked) .kit-box svg{opacity:1}
+  .kit-addon:has(input:focus-visible){outline:2px solid var(--blue2);outline-offset:2px}
+  .kit-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .kit-legend span{display:inline-flex;align-items:center;gap:6px}
+  .kit-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .kit-dot.h{background:#4C8DFF}.kit-dot.c{background:#FF9F43}.kit-dot.p{background:#B07CFF}
+  .kit-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+  .kit-row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) auto;gap:8px 26px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line)}
+  .kit-row[hidden]{display:none}
+  .kit-who{display:grid;gap:4px;min-width:0}
+  .kit-pname{font-family:var(--mono);font-weight:500;font-size:14px;word-break:break-word}
+  .kit-lic{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+  .kit-note{font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--blue2)}
+  .kit-desc{font-size:14.5px;line-height:1.55;color:var(--dim)}
+  .kit-side{display:flex;align-items:center;gap:18px;justify-self:end}
+  .kit-counts{display:inline-flex;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+  .kit-counts span{display:inline-flex;align-items:center;gap:5px}
+  .kit-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .kit-dl{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue2);text-decoration:none;white-space:nowrap}
+  .kit-dl:hover{text-decoration:underline}
+  .kit-dl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .kit-intro{font-size:15px;color:var(--muted)}
+  .kit-cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
+  .kit-ccard{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+  .kit-ccard h4{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2}
+  .kit-ccard .kit-dl{margin-top:16px;align-self:flex-start}
+  .kit-detail{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .kit-math{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  .kit-math span{display:inline-flex;align-items:center;gap:7px}
+  .kit-math b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1;color:var(--text)}
+  .kit-samples{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+  .kit-samples summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--dim)}
+  .kit-samples summary::-webkit-details-marker{display:none}
+  .kit-samples summary::before{content:"";width:7px;height:7px;border:solid #B07CFF;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+  .kit-samples[open] summary::before{transform:rotate(45deg)}
+  .kit-samples ul{list-style:none;margin:0;padding:2px 14px 12px;display:grid;gap:10px}
+  .kit-samples li{display:grid;gap:3px;padding-left:12px;border-left:2px solid rgba(176,124,255,.5)}
+  .kit-samples q{font-size:14.5px;line-height:1.45;color:var(--text)}
+  .kit-samples code{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .kit-make{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);font-size:14.5px;line-height:1.5;color:var(--dim)}
+  .kit-make b{color:var(--text)}
+  @media(max-width:900px){.kit-cgrid{grid-template-columns:1fr}.kit-row{grid-template-columns:1fr;gap:8px}.kit-side{justify-self:start}}
+  @media(max-width:600px){.kit{padding:20px 16px}.kit-tabs{width:100%}.kit-tabs button{flex:1;justify-content:center;padding:8px 10px}}
+  .van-os{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 auto}
+  .van-dl{display:inline-flex;align-items:center;gap:9px}
+  .van-addon{display:flex;width:fit-content;align-items:center;gap:10px;margin:-18px auto 16px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--dim);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+  .van-addon:hover{border-color:var(--blue2);color:var(--text)}
+  .van-addon input{position:absolute;opacity:0;width:1px;height:1px}
+  .van-box{width:20px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1.5px solid var(--line2);transition:background .15s,border-color .15s}
+  .van-box svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .van-addon:has(input:checked){border-color:var(--blue2);background:rgba(61,155,255,.12);color:var(--text)}
+  .van-addon:has(input:checked) .van-box{background:var(--blue);border-color:var(--blue)}
+  .van-addon:has(input:checked) .van-box svg{opacity:1}
+  .van-addon:has(input:focus-visible){outline:2px solid var(--blue2);outline-offset:3px}
+  .van-dl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .van-note{margin:16px auto 0;line-height:1.6;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
   .sits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
   .sit{display:flex;flex-direction:column;padding:20px 22px 16px;border-radius:18px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,background .2s,transform .2s}
   .sit:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-2px)}
@@ -155,6 +272,7 @@
 
   .menu{background:linear-gradient(rgba(9,34,72,.97),rgba(7,28,60,.97)) padding-box,var(--grad) border-box;border:1px solid transparent;border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 70px rgba(0,113,206,.14)}
   .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
   .tile{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
   .tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.055);box-shadow:0 14px 30px rgba(0,0,0,.32)}
   .tile.on{border-color:transparent;background:linear-gradient(rgba(14,46,94,.98),rgba(14,46,94,.98)) padding-box,var(--grad) border-box}
@@ -236,16 +354,15 @@
   .foot-inner p,.foot-inner a{font-family:var(--mono);font-size:12px;color:var(--muted)}
 
   /* ---- CLP BOT ---- */
-  .clpbot-fab{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.02em;color:#fff;background:var(--grad);border:none;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 10px 34px rgba(204,39,176,.32),0 10px 34px rgba(0,113,206,.24);transition:transform .15s}
+  .clpbot-fab{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.02em;color:#fff;background:#000;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.5);transition:transform .15s}
   .clpbot-fab:hover{transform:translateY(-2px)}
   .clpbot-fab[hidden]{display:none}
-  .clpbot-fab svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .clpbot-fab svg{width:18px;height:18px;stroke:var(--blue2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   @keyframes botin{from{opacity:0;transform:translateY(14px) scale(.97)}}
   .clpbot-panel{position:fixed;right:22px;bottom:84px;z-index:91;width:min(370px,calc(100vw - 32px));height:min(480px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:18px;border:1px solid transparent;background:linear-gradient(rgba(6,26,56,.98),rgba(6,26,56,.98)) padding-box,var(--grad) border-box;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:botin .32s cubic-bezier(.2,.8,.2,1)}
   .clpbot-panel[hidden]{display:none}
   .clpbot-head{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(204,39,176,.1),transparent)}
-  .clpbot-av{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--grad);box-shadow:0 4px 14px rgba(204,39,176,.32)}
-  .clpbot-av svg{width:18px;height:18px}
+  .clpbot-av{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--blue2);background:#000;border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 14px rgba(0,0,0,.4)}
   .clpbot-id{display:flex;flex-direction:column;gap:1px;min-width:0}
   .clpbot-id b{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.03em}
   .clpbot-x{margin-left:auto;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:0 4px;border-radius:8px}
@@ -266,9 +383,9 @@
   .clpbot-row input{flex:1;min-width:0;padding:11px 14px;font-family:var(--body);font-size:14px;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.28);color:var(--text)}
   .clpbot-row input::placeholder{color:var(--muted)}
   .clpbot-row input:focus{border-color:var(--blue2);outline:none;box-shadow:0 0 0 3px rgba(61,155,255,.18)}
-  .clpbot-row button{flex:0 0 auto;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--grad);border:none;border-radius:50%;cursor:pointer;box-shadow:0 4px 16px rgba(204,39,176,.3);transition:transform .15s}
+  .clpbot-row button{flex:0 0 auto;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#000;border:1px solid rgba(255,255,255,.18);border-radius:50%;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .15s}
   .clpbot-row button:hover{transform:scale(1.06)}
-  .clpbot-row button svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .clpbot-row button svg{width:17px;height:17px;stroke:var(--blue2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .clpbot-row button:disabled{opacity:.5;cursor:default;transform:none}
   @media(max-width:560px){.clpbot-panel{right:12px;left:12px;width:auto;bottom:78px;height:min(440px,calc(100vh - 110px))}}
 </style>
@@ -299,243 +416,23 @@
 
 <header class="site">
   <div class="site-inner">
-    <a class="wordmark" href="#top">
-      <svg class="sailmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20 C 7 10, 12 5, 21 3 C 16 9, 13 14, 12 20 Z" fill="url(#wm)"/><defs><linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071CE"/><stop offset="1" stop-color="#CC27B0"/></linearGradient></defs></svg>
-      CLP<span>identity · machines · agents</span>
-    </a>
-    <nav class="top">
-      <a class="navlink" href="#coverage">Coverage</a>
-      <a class="navlink" href="#services">Services</a>
-      <a class="navlink" href="#process">How it runs</a>
-      <a class="btn" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Book a call</a>
-    </nav>
+    <a class="wordmark" href="#top" aria-label="CLP">CLP<span class="wm-star" aria-hidden="true">★</span></a>
   </div>
 </header>
 
 <main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>Who owns your <span class="grad-text">machine identities?</span></h1>
-        <div class="bot-art">
-          <svg viewBox="0 0 400 448" role="img" aria-label="A worried robot holding a sign that says: Who owns me?">
-            <ellipse class="bot-shadow" cx="200" cy="434" rx="92" ry="11" fill="#000"/>
-            <g class="bot-body">
-              <line x1="200" y1="42" x2="200" y2="88" stroke="#F6F1E8" stroke-width="3"/>
-              <circle class="bot-bulb" cx="200" cy="28" r="14" fill="#CC27B0" stroke="#F6F1E8" stroke-width="3"/>
-              <ellipse cx="116" cy="156" rx="8" ry="17" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <ellipse cx="284" cy="156" rx="8" ry="17" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="121" y="86" width="158" height="137" rx="30" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="133" y="97" width="46" height="36" rx="11" fill="#fff" opacity=".18"/>
-              <ellipse class="bot-drop" cx="298" cy="117" rx="9" ry="15" fill="#8FD0FF" stroke="#F6F1E8" stroke-width="2.5"/>
-              <circle cx="169" cy="151" r="22" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle cx="231" cy="151" r="22" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle cx="170" cy="152" r="9" fill="#11151C"/>
-              <circle cx="231" cy="151" r="9" fill="#11151C"/>
-              <ellipse cx="143" cy="186" rx="13" ry="6.5" fill="#E17FD2"/>
-              <ellipse cx="256" cy="186" rx="13" ry="6.5" fill="#E17FD2"/>
-              <path d="M173 197l13 8 13-8 13 8 13-8" fill="none" stroke="#11151C" stroke-width="3" stroke-linejoin="round"/>
-              <line x1="200" y1="223" x2="200" y2="245" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="134" y="244" width="132" height="138" rx="26" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="154" y="382" width="26" height="40" rx="6" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="220" y="382" width="26" height="40" rx="6" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <ellipse cx="64" cy="322" rx="14" ry="18" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <ellipse cx="336" cy="322" rx="14" ry="18" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="66" y="282" width="268" height="76" rx="12" fill="#F6F1E8"/>
-              <text x="200" y="332" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="31" letter-spacing="-.5" fill="#11151C">WHO OWNS ME?</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <div class="map" role="img" aria-label="Diagram: SailPoint IdentityIQ and Identity Security Cloud at the center. Moveworks connects through conversational processes, a Docker package through CI/CD, the CMDB through its ownership fields, machines and AI agents through ownership, and ServiceNow integrations through catalog item flows.">
-        <div class="map-grid" aria-hidden="true">
-          <div class="hub">
-            <svg class="hub-logo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 151 31" role="img" aria-label="SailPoint"> <path fill="#fff" d="M42.354 15.421c-1.65-.468-2.5-1.278-2.5-2.406 0-1.391 1.27-2.375 3.014-2.375 1.803 0 2.945.96 3.012 2.506h4.4c-.072-3.898-3.013-6.515-7.36-6.515-4.346 0-7.5 2.734-7.5 6.505 0 2.99 1.895 5.086 5.627 6.25l2.698.752c1.997.573 2.825 1.356 2.777 2.67-.03 1.515-1.352 2.506-3.4 2.506-2.223 0-3.334-1.323-3.456-2.679h-4.448c.08 3.898 3.306 6.577 7.907 6.577 3.721 0 7.779-2.001 7.843-6.376.091-3.184-1.92-5.401-5.99-6.574l-2.624-.84ZM59.66 13.748a7.676 7.676 0 0 0-5.301 2.325 7.71 7.71 0 0 0 0 10.746 7.677 7.677 0 0 0 5.3 2.326c1.234 0 3.385-.599 4.257-1.935l.278-.423v2.057h4.15V14.068h-4.137v2.001l-.277-.393c-1.314-1.873-3.974-1.928-4.27-1.928Zm.444 11.435c-1.887 0-3.92-1.428-3.92-3.73 0-2.301 2.03-3.73 3.92-3.73 1.889 0 3.79 1.309 3.79 3.73 0 2.422-1.956 3.73-3.79 3.73ZM74.974 14.07h-4.149v14.788h4.149V14.07ZM81.653 6.92h-4.168v21.933h4.168V6.92ZM93.007 6.898h-8.969v21.954h4.448v-7.684h4.531c5.28 0 7.165-3.835 7.165-7.125-.01-4.931-3.608-7.145-7.175-7.145Zm-.228 10.435h-4.303V10.76h4.448c1.945 0 2.825 1.918 2.825 3.28 0 1.626-1.11 3.293-2.955 3.293h-.015ZM107.548 13.748c-4.432 0-7.65 3.223-7.65 7.668s3.202 7.7 7.65 7.7 7.667-3.238 7.667-7.698c0-4.46-3.219-7.67-7.667-7.67Zm0 11.275a3.584 3.584 0 0 1-3.324-2.195 3.593 3.593 0 0 1 .749-3.918 3.585 3.585 0 0 1 3.899-.807 3.594 3.594 0 0 1 2.237 3.3 3.468 3.468 0 0 1-.907 2.497 3.474 3.474 0 0 1-2.404 1.123h-.25ZM120.952 14.07h-4.151v14.788h4.151V14.07ZM127.853 16.186l-.277.53v-2.648h-4.19V28.85h4.167v-7.83c0-2.105 1.017-3.218 2.92-3.218 1.715 0 2.759 1.208 2.759 3.146v7.895h4.18v-8.86c.019-4.023-1.884-6.25-5.34-6.25a4.845 4.845 0 0 0-4.22 2.447l.001.006ZM72.898 11.968a2.585 2.585 0 0 0 2.396-1.597 2.6 2.6 0 0 0-.554-2.83 2.588 2.588 0 0 0-4.425 1.826v.01a2.593 2.593 0 0 0 2.588 2.592h-.005ZM118.871 11.968a2.591 2.591 0 0 0 2.547-3.096 2.595 2.595 0 0 0-2.03-2.044 2.586 2.586 0 0 0-2.661 1.098 2.595 2.595 0 0 0-.44 1.441v.01c-.002.34.064.676.194.99a2.596 2.596 0 0 0 2.39 1.6ZM148.235 14.06h-2.904V8.292h-4.168v5.766h-2.778v3.52h2.778v11.273h4.168V17.58h2.904v-3.52ZM20.636 17.661 17.683 0 0 22.09h21.376l-.74-4.429ZM20.608 10.895 22.48 22.09h8.762L19.037 1.494l1.571 9.4ZM2.063 23.182l20.714 7.28-1.218-7.28H2.063ZM23.831 30.156l7.042-6.974h-8.209l1.167 6.974ZM149.338 26.024c.241.14.439.344.572.59.141.258.213.548.209.842.004.293-.068.582-.209.84a1.533 1.533 0 0 1-.572.585 1.608 1.608 0 0 1-.829.213 1.632 1.632 0 0 1-.833-.213 1.523 1.523 0 0 1-.576-.586 1.683 1.683 0 0 1-.208-.839 1.701 1.701 0 0 1 .208-.843c.134-.246.333-.45.576-.59.254-.144.542-.217.833-.212.291-.005.577.068.829.213Zm.123 2.415a1.512 1.512 0 0 0 0-1.965 1.382 1.382 0 0 0-1.912 0 1.511 1.511 0 0 0 0 1.965 1.38 1.38 0 0 0 1.912 0Zm-.355-1a.547.547 0 0 1-.319.176l.49.704-.416.008-.454-.696h-.188v.696h-.351v-1.765h.759a.618.618 0 0 1 .429.143.508.508 0 0 1 .16.39.513.513 0 0 1-.11.339v.004Zm-.883-.103h.384a.295.295 0 0 0 .188-.057.208.208 0 0 0 .074-.172.2.2 0 0 0-.074-.168.312.312 0 0 0-.188-.053h-.384v.45Z"/> </svg>
-            <span class="hub-p">IIQ</span>
-            <span class="hub-m">migrate</span>
-            <span class="hub-p">ISC</span>
-          </div>
-          <div class="node" style="--i:0"><span class="ni"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.4 8.4 0 0 1-3.6-.8L3 21l1.9-5.4A8.4 8.4 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4z"/></svg></span>Moveworks</div>
-          <div class="link" style="--i:0"><em>conversational processes</em><i class="ah"></i><i class="ah r"></i><b></b></div>
-          <div class="node" style="--i:1"><span class="ni"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Docker package</div>
-          <div class="link" style="--i:1"><em>CI / CD</em><i class="ah"></i><i class="ah r"></i><b></b></div>
-          <div class="node" style="--i:2"><span class="ni"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>CMDB</div>
-          <div class="link" style="--i:2"><em>owners</em><i class="ah"></i><i class="ah r"></i><b></b></div>
-          <div class="node" style="--i:3"><span class="ni"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></span>Machines · AI&nbsp;agents</div>
-          <div class="link" style="--i:3"><em>ownership</em><i class="ah"></i><i class="ah r"></i><b></b></div>
-          <div class="node" style="--i:4"><span class="ni"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>ServiceNow integrations</div>
-          <div class="link" style="--i:4"><em>catalog items</em><i class="ah"></i><i class="ah r"></i><b></b></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COVERAGE -->
-  <section class="coverage" id="coverage">
-    <div class="wrap">
-      <h2>Sound familiar?</h2>
-      <div class="sits-viewport" id="sits-viewport">
-      <div class="sits">
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">We don't know how many machine accounts we have.</p><span class="sit-a">Machine Identity</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">AI agents have access we can't see.</p><span class="sit-a">Machine Identity</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Employees want to request access in chat.</p><span class="sit-a">Moveworks requests</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every access request becomes a manual ticket.</p><span class="sit-a">ServiceNow catalog</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Audit wants proof of who can access what.</p><span class="sit-a">CMDB ownership</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every IdentityIQ environment is built by hand.</p><span class="sit-a">CI/CD for IIQ</span></div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES AND PRICING -->
-  <section class="doc" id="services">
-    <div class="wrap price-grid">
-      <div class="price-side">
-        <h2 class="sr-only">Pick what you need.</h2>
-        <div class="pick-art" aria-hidden="true">
-          <svg viewBox="0 10 370 410">
-            <ellipse class="bot-shadow" cx="224" cy="404" rx="80" ry="11" fill="#000"/>
-            <g class="pick-bot">
-              <g class="pick-sign">
-                <line x1="104" y1="122" x2="141" y2="222" stroke="#F6F1E8" stroke-width="7" stroke-linecap="round"/>
-                <line x1="104" y1="122" x2="141" y2="222" stroke="#CFC6B4" stroke-width="4" stroke-linecap="round"/>
-                <g transform="rotate(4.5 112 80)">
-                  <rect x="18" y="32" width="188" height="96" rx="12" fill="#F6F1E8" stroke="#E4DCCB" stroke-width="2"/>
-                  <path d="M38 40l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z" fill="#CC27B0"/>
-                  <text x="112" y="80" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="24.5" letter-spacing="-.4" fill="#11151C">Pick what <tspan fill="#0071CE">you</tspan></text>
-                  <text x="112" y="112" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="24.5" letter-spacing="-.4" fill="#CC27B0">need.</text>
-                </g>
-                <polyline points="141,226 145,254 178,288" fill="none" stroke="#F6F1E8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="141,226 145,254 178,288" fill="none" stroke="#1F5FC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="141" cy="222" r="8.5" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              </g>
-              <line x1="224" y1="104" x2="224" y2="144" stroke="#F6F1E8" stroke-width="3"/>
-              <circle class="bot-bulb" cx="224" cy="95" r="9" fill="#CC27B0" stroke="#F6F1E8" stroke-width="2.5"/>
-              <polyline points="270,290 310,310 334,315" fill="none" stroke="#F6F1E8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="270,290 310,310 334,315" fill="none" stroke="#1F5FC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <g class="pick-wave">
-                <rect x="324" y="305" width="26" height="21" rx="8" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-                <path d="M334 311v9M340 311v9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <ellipse cx="160" cy="199" rx="6.5" ry="13" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="2.5"/>
-              <ellipse cx="288" cy="199" rx="6.5" ry="13" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="2.5"/>
-              <rect x="165" y="143" width="118" height="111" rx="23" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="174" y="151" width="36" height="30" rx="9" fill="#fff" opacity=".18"/>
-              <circle cx="199" cy="195" r="18" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle cx="249" cy="195" r="18" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle class="pick-eye" cx="201" cy="196" r="6.5" fill="#11151C"/>
-              <circle class="pick-eye" cx="251" cy="196" r="6.5" fill="#11151C"/>
-              <ellipse cx="180" cy="226" rx="10.5" ry="5.5" fill="#E17FD2"/>
-              <ellipse cx="268" cy="226" rx="10.5" ry="5.5" fill="#E17FD2"/>
-              <path d="M208 238q16 12 32 0" fill="none" stroke="#11151C" stroke-width="3" stroke-linecap="round"/>
-              <line x1="224" y1="254" x2="224" y2="270" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="190" y="361" width="19" height="31" rx="4" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="240" y="361" width="19" height="31" rx="4" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="176" y="269" width="97" height="94" rx="18" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="207" y="279" width="34" height="5.5" rx="2.75" fill="#fff"/>
-              <rect x="207" y="288" width="34" height="5.5" rx="2.75" fill="#fff"/>
-              <rect x="207" y="297" width="34" height="5.5" rx="2.75" fill="#fff"/>
-            </g>
-          </svg>
-        </div>
-        <div class="pick-card" id="pick">
-          <div class="pc-title">Your pick</div>
-          <p class="pc-empty">Nothing picked yet</p>
-          <ul class="pc-list" id="pc-list"></ul>
-          <div class="pc-foot">
-            <span class="pc-short" id="pc-short" aria-live="polite">Nothing picked yet</span>
-            <a class="btn" id="pc-go" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Book a call</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu" id="menu">
-        <div class="tiles">
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="Moveworks conversational access requests" data-short="Moveworks requests">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.4 8.4 0 0 1-3.6-.8L3 21l1.9-5.4A8.4 8.4 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4z"/></svg></span><span class="mname">Moveworks conversational access requests for IIQ/ISC tracked by IRM/ITSM</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="CI/CD pipelines for IdentityIQ packages" data-short="CI/CD for IIQ">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><span class="mname">CI/CD pipelines for IIQ Packages (Includes automated version control for your packages)</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="CMDB as the source of truth for ownership" data-short="CMDB ownership">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="mname">CMDB mapped for your machine service mapping and CI lifecycle Management</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="Machine Identity Security in SailPoint" data-short="Machine Identity">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></span><span class="mname">Machine Identity Security in ISC (Govern your service accounts and agent's scope)</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="ServiceNow SailPoint integration — catalog item flows" data-short="ServiceNow catalog">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="mname">ServiceNow SailPoint Catalog integration for IIQ/ISC</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="IdentityIQ to ISC migration" data-short="IIQ to ISC">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.5 9.5 4 4 0 0 0 7 19"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></span><span class="mname">IIQ to ISC migration</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-        </div>
-        <label class="tile strip">
-          <input class="mchk" type="checkbox" value="Advisory block" data-short="Advisory · 10 h">
-          <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-          <span class="t-body"><span class="mname">Architecture review - Consulting service</span></span>
-          <span class="mprice">10-hour blocks</span>
-          <span class="t-add" aria-hidden="true"></span>
-        </label>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT RUNS -->
-  <section class="doc" id="process">
-    <div class="wrap">
-      <h2>From call to <span class="grad-text">assessment</span></h2>
-      <ol class="steps">
-        <li class="step" style="--i:0">
-          <span class="step-art"><img src="step-1-call.png" width="640" height="780" alt="A robot wearing a headset, taking a call" loading="lazy" decoding="async"></span>
-          <h3>Free call</h3>
-        </li>
-        <li class="step" style="--i:1">
-          <span class="step-art"><img src="step-2-quote.png" width="640" height="780" alt="An agreement stamped QUOTED, signed" loading="lazy" decoding="async"></span>
-          <h3>Statement of Work</h3>
-        </li>
-        <li class="step" style="--i:2">
-          <span class="step-art"><img src="step-3-fieldwork.png" width="640" height="780" alt="A terminal searching for service accounts with no owner, 37 found" loading="lazy" decoding="async"></span>
-          <h3>Fieldwork</h3>
-        </li>
-        <li class="step" style="--i:3">
-          <span class="step-art"><img src="step-4-findings.png" width="640" height="780" alt="An assessment report with a chart and a checked list" loading="lazy" decoding="async"></span>
-          <h3>Assessment</h3>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PROOF -->
-  <section class="doc" id="proof">
-    <div class="wrap">
-      <h2>Check the depth before you book</h2>
-      <div class="proof">
-        <div class="proof-row"><span class="k">SailPoint IdentityIQ</span><span class="v"><a href="https://eberteogam.github.io/SailPoint%20IdentityIQ%20Journal.html">Public engineering log</a> — connectors, aggregation and correlation, orphan accounts, policies, certifications, roles, Beanshell rules</span></div>
-        <div class="proof-row"><span class="k">Identity Security Cloud</span><span class="v"><a href="https://eberteogam.github.io/SailPoint/index.html">ISC notes</a> — human and machine identities, RBAC, access requests, policies, and the ServiceNow ↔ SailPoint integration</span></div>
-        <div class="proof-row"><span class="k">CMDB · CSDM v5</span><span class="v"><a href="https://eberteogam.github.io/ServiceNow%20CMDB%20and%20CSDM.html">CMDB notes</a> — IRE identification and reconciliation, ingestion methods, CSDM application services</span></div>
-        <div class="proof-row"><span class="k">Containers · deployment</span><span class="v"><a href="https://documenter.getpostman.com/view/12028505/2sAYHzFhes">Docker microservices, shipped</a> — round-robin load balancing, public API docs · <a href="https://eberteogam.github.io/DevOps%20Environments.html">DevOps notes</a> — Docker, WSL2, Git</span></div>
+  <!-- FIRST SCREEN: which SailPoint? -->
+  <section class="gate" id="gate">
+    <div class="wrap gate-in">
+      <h1>Which SailPoint do you run?</h1>
+      <div class="gate-opts">
+        <a class="gate-opt" href="iiq/index.html"><span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></span><b>IdentityIQ</b><span>Self-hosted</span></a>
+        <a class="gate-opt" href="isc/index.html"><span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.5 9.5 4 4 0 0 0 7 19z"/></svg></span><b>Human Fabric / Agentic Fabric</b><span>Identity Security Cloud</span></a>
       </div>
     </div>
   </section>
 
 </main>
-
 
 <footer class="site">
   <div class="wrap foot-inner">
@@ -544,147 +441,5 @@
   </div>
 </footer>
 
-<!-- CLP BOT -->
-<button class="clpbot-fab" id="clpbot-fab" aria-expanded="true" aria-controls="clpbot-panel" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.4 8.4 0 0 1-3.6-.8L3 21l1.9-5.4A8.4 8.4 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4z"/></svg>
-  CLP BOT
-</button>
-<div class="clpbot-panel" id="clpbot-panel" role="dialog" aria-label="CLP BOT">
-  <div class="clpbot-head">
-    <span class="clpbot-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 C 7 10, 12 5, 21 3 C 16 9, 13 14, 12 20 Z" fill="#fff"/></svg></span>
-    <span class="clpbot-id"><b>CLP BOT</b></span>
-    <button class="clpbot-x" id="clpbot-x" aria-label="Minimize chat">–</button>
-  </div>
-  <div class="clpbot-log" id="clpbot-log">
-    <div class="cb-msg bot">Hi — I'm CLP BOT. Ask me about machine identity, AI agent access, CMDB ownership and certifications, Moveworks with SailPoint, or IdentityIQ in Docker.</div>
-  </div>
-  <div class="clpbot-chips" id="clpbot-chips">
-    <button type="button">Where should we start?</button>
-    <button type="button">What access do you need?</button>
-    <button type="button">Is the fee really fixed?</button>
-  </div>
-  <div class="clpbot-row">
-    <input id="clpbot-in" type="text" maxlength="1000" placeholder="Ask anything…" autocomplete="off" aria-label="Your question">
-    <button id="clpbot-send" type="button" aria-label="Send">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7"/></svg>
-    </button>
-  </div>
-</div>
-
-<script>
-
-  // Services — pick one or more. "Your pick" lists them and carries the selection into Calendly (a1).
-  // No prices on this page: fees are fixed but set on the call. The robot hops once per pick.
-  (function(){
-    var menu=document.getElementById('menu'),card=document.getElementById('pick'),
-        list=document.getElementById('pc-list'),
-        short=document.getElementById('pc-short'),go=document.getElementById('pc-go'),
-        art=document.querySelector('.pick-art'),BASE='https://calendly.com/eberteo/new-meeting';
-    var boxes=[].slice.call(menu.querySelectorAll('.mchk'));
-    function update(){
-      var names=[];
-      list.textContent='';
-      boxes.forEach(function(c){
-        c.closest('.tile').classList.toggle('on',c.checked);
-        if(!c.checked)return;
-        var n=c.getAttribute('data-short');
-        names.push(c.value);
-        var li=document.createElement('li'),name=document.createElement('span'),
-            x=document.createElement('button');
-        name.className='pc-n';name.textContent=n;
-        x.type='button';x.className='pc-x';x.textContent='×';x.setAttribute('aria-label','Remove '+n);
-        x.addEventListener('click',function(){c.checked=false;update();});
-        li.appendChild(name);li.appendChild(x);
-        list.appendChild(li);
-      });
-      card.classList.toggle('ready',names.length>0);
-      short.innerHTML=names.length?'<b>'+names.length+' picked</b>':'Nothing picked yet';
-      go.href=names.length?BASE+'?a1='+encodeURIComponent(names.join('; ')):BASE;
-    }
-    function cheer(){art.classList.remove('cheer');void art.getBoundingClientRect();art.classList.add('cheer');}
-    menu.addEventListener('change',function(e){update();if(e.target.checked)cheer();});
-    art.addEventListener('animationend',function(e){if(e.animationName==='hop')art.classList.remove('cheer');});
-    window.addEventListener('pageshow',update);
-    update();
-  })();
-
-  // CLP BOT — SailPoint assistant. Worker source: clpbot-sailpoint/ (prompt mirrors services/sailpoint/clp-bot-kb.md).
-  // POST {messages:[{role,content},...]} -> {reply} | {error}
-  (function(){
-    var CLPBOT_URL='https://clp-sailpoint-bot.eberteo.workers.dev',STORE='clpbot-sp';
-    var fab=document.getElementById('clpbot-fab'),panel=document.getElementById('clpbot-panel'),
-        closeBtn=document.getElementById('clpbot-x'),logEl=document.getElementById('clpbot-log'),
-        inEl=document.getElementById('clpbot-in'),sendBtn=document.getElementById('clpbot-send'),
-        chips=document.getElementById('clpbot-chips');
-    var history=[],busy=false;
-    function toggle(open,focus){
-      var show=(open!==undefined)?open:panel.hidden;
-      panel.hidden=!show;
-      fab.hidden=show;
-      fab.setAttribute('aria-expanded',show?'true':'false');
-      try{sessionStorage.setItem(STORE,show?'open':'closed');}catch(e){}
-      if(show&&focus!==false)inEl.focus();
-    }
-    function addMsg(role,text){
-      var d=document.createElement('div');
-      d.className='cb-msg '+role;
-      d.textContent=text;
-      logEl.appendChild(d);
-      logEl.scrollTop=logEl.scrollHeight;
-      return d;
-    }
-    function send(text){
-      text=(text||inEl.value).trim();
-      if(!text||busy)return;
-      inEl.value='';
-      addMsg('user',text);
-      history.push({role:'user',content:text});
-      busy=true;sendBtn.disabled=true;
-      var pending=document.createElement('div');
-      pending.className='cb-msg bot thinking';
-      pending.innerHTML='<i></i><i></i><i></i>';
-      logEl.appendChild(pending);
-      logEl.scrollTop=logEl.scrollHeight;
-      fetch(CLPBOT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-20)})})
-        .then(function(r){return r.json();})
-        .then(function(data){
-          pending.remove();
-          var reply=data.reply||data.error||'Sorry — something went wrong. Try again, or email eberteogam@gmail.com.';
-          addMsg('bot',reply);
-          if(data.reply)history.push({role:'assistant',content:data.reply});
-        })
-        .catch(function(){
-          pending.remove();
-          addMsg('bot','I could not reach the assistant — please try again in a moment, or email eberteogam@gmail.com.');
-        })
-        .finally(function(){busy=false;sendBtn.disabled=false;inEl.focus();});
-    }
-    fab.addEventListener('click',function(){toggle();});
-    closeBtn.addEventListener('click',function(){toggle(false);});
-    sendBtn.addEventListener('click',function(){send();});
-    inEl.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
-    chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-    try{if(sessionStorage.getItem(STORE)==='closed')toggle(false,false);}catch(e){}
-  })();
-</script>
-
-<script>
-  // "Sound familiar?": duplicate the cards once so the row can scroll forever without a jump.
-  (function () {
-    var box = document.getElementById("sits-viewport");
-    if (!box) return;
-    var track = box.querySelector(".sits");
-    var cards = Array.prototype.slice.call(track.children);
-    cards.forEach(function (c) {
-      var k = c.cloneNode(true);
-      k.setAttribute("aria-hidden", "true");
-      track.appendChild(k);
-    });
-    track.style.setProperty("--sits-dur", (cards.length * 7) + "s");
-    track.classList.add("loop");
-    box.classList.add("is-looping");
-  })();
-</script>
 </body>
 </html>
