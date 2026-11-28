@@ -1,0 +1,8 @@
+[
+  { "q": "We don't know how many machine accounts we have.", "a": "Machine Identity", "for": ["isc"] },
+  { "q": "AI agents have access we can't see.", "a": "Machine Identity", "for": ["isc"] },
+  { "q": "Employees want to request access in chat.", "a": "SailPoint plugins" },
+  { "q": "Every access request becomes a manual ticket.", "a": "ServiceNow catalog" },
+  { "q": "Audit wants proof of who can access what.", "a": "CMDB ownership" },
+  { "q": "Every IdentityIQ environment is built by hand.", "a": "Agentic Identity Container", "for": ["iiq"] }
+]

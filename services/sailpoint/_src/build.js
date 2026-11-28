@@ -7,10 +7,35 @@
 // <!-- @vars {...} -->. Partials can include other partials and use {{name}} placeholders.
 // Elements marked data-only="iiq" or data-only="isc" are kept only in that license's view,
 // so each generated page holds only its own content. Edit the partials, never the generated pages.
+//
+// Repeated content comes from data: _src/data/<name>.json is a list of items (or <name>.js, a module
+// that builds the list from other data files), and
+//   <!-- @each name -->  ...markup using {{field}}...  <!-- @end name -->
+// repeats the markup once per item. An item with "for": ["iiq"] appears only in that license's view;
+// an item without "for" appears in every view. Loops can nest over an item's own list and filter:
+//   <!-- @each plugins in plugins where kind=plugin --> ... <!-- @end plugins -->
+// Placeholders a loop doesn't know are left for the view's @vars.
 const fs=require('fs'),path=require('path');
-const SRC=__dirname,PARTIALS=path.join(SRC,'partials'),VIEWS=path.join(SRC,'views'),OUT=path.resolve(SRC,'..');
+const SRC=__dirname,PARTIALS=path.join(SRC,'partials'),VIEWS=path.join(SRC,'views'),DATA=path.join(SRC,'data'),OUT=path.resolve(SRC,'..');
 
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const loadJson=name=>JSON.parse(read(path.join(DATA,name+'.json')));
+function loadData(name){
+  const js=path.join(DATA,name+'.js');
+  return fs.existsSync(js)?require(js)(loadJson):loadJson(name);   // a .js module reads the raw .json files
+}
+
+function eachBlocks(html,license,parent){
+  return html.replace(/^[ \t]*<!-- @each ([\w-]+)(?: in (\w+))?(?: where (\w+)=([\w-]+))? -->\n([\s\S]*?)^[ \t]*<!-- @end \1 -->\n?/gm,(m,name,field,key,val,tpl)=>{
+    let items=field?(parent&&parent[field]):loadData(name);
+    if(!Array.isArray(items))throw new Error(`@each ${name}: no list${field?' in "'+field+'"':''}`);
+    items=items.filter(it=>(!it.for||it.for.includes(license))&&(!key||String(it[key])===val));
+    return items.map(it=>eachBlocks(tpl,license,it).replace(/\{\{(\w+)\}\}/g,(t,k)=>
+      k in it&&typeof it[k]!=='object'?escHtml(it[k]):t)).join('');
+  });
+}
 
 function expand(text,seen=[]){
   return text.replace(/^[ \t]*<!-- @include ([\w.-]+) -->\n?/gm,(m,name)=>{
@@ -44,14 +69,16 @@ function keepLicense(html,license){
   return html;
 }
 
+function buildAll(){
 const views=fs.readdirSync(VIEWS).filter(f=>f.endsWith('.html'));
+for(const k of Object.keys(require.cache))if(k.startsWith(DATA))delete require.cache[k];   // re-read data modules
 for(const file of views){
   const name=path.basename(file,'.html');
   let html=read(path.join(VIEWS,file));
   const vm=html.match(/<!-- @vars ([\s\S]*?) -->\n?/);
   const vars=vm?JSON.parse(vm[1]):{};html=html.replace(vm?vm[0]:'','');
   if(!vars.license)throw new Error(file+': @vars needs "license"');
-  html=keepLicense(expand(html),vars.license);
+  html=keepLicense(eachBlocks(expand(html),vars.license),vars.license);
   vars.n_plugins=(html.match(/<li class="kit-row"/g)||[]).length;
   vars.n_collections=(html.match(/<article class="kit-ccard"/g)||[]).length;
   html=html.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in vars))throw new Error(file+': no value for {{'+k+'}}');return vars[k];});
@@ -61,4 +88,21 @@ for(const file of views){
   fs.mkdirSync(path.dirname(dst),{recursive:true});
   fs.writeFileSync(dst,html.replace(/\n/g,'\r\n'));
   console.log(`${path.relative(OUT,dst)}  (${vars.n_plugins} plugins, ${vars.n_collections} collections)`);
+}
+}
+
+buildAll();
+
+// node _src/build.js --watch : rebuild every time a file under _src is saved (Ctrl+C to stop).
+if(process.argv.includes('--watch')){
+  let timer=null;
+  console.log('Watching '+SRC+' for changes...');
+  fs.watch(SRC,{recursive:true},(ev,file)=>{
+    if(!file||file.endsWith('build.js'))return;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      console.log(`\n${new Date().toLocaleTimeString()}  ${file} changed, rebuilding`);
+      try{buildAll();}catch(e){console.error('Build failed: '+e.message);}
+    },150);
+  });
 }

@@ -680,7 +680,7 @@
     inEl.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
     chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-    try{if(sessionStorage.getItem(STORE)==='closed')toggle(false,false);}catch(e){}
+    if(!matchMedia('(min-width:900px)').matches){panel.hidden=true;fab.hidden=false;fab.setAttribute('aria-expanded','false');}else try{if(sessionStorage.getItem(STORE)==='closed')toggle(false,false);}catch(e){}
   })();
 </script>
 

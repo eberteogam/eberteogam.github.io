@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lux widgets — CLP</title>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <meta name="description" content="CLP's customized Lux widgets for ServiceNow: Identity governance, CSDM and Agent Health. Each has a free version as an update set or on ServiceNow Share.">
 <link rel="canonical" href="https://eberteogam.github.io/services/servicenow/widgets/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../sub.css?v=11">
+<link rel="stylesheet" href="../sub.css?v=13">
 </head>
 <body>
 
@@ -38,6 +39,14 @@
           <div class="w-shot"><img src="../img/widget-identity.png" alt="Identity governance widget: accounts to review and SoD violations by source" width="397" height="700" loading="lazy"></div>
           <h2>Identity governance widget</h2>
           <span class="tag">Free version</span>
+          <fieldset class="src-pick" id="idg-src">
+            <legend>Pick your data source</legend>
+            <div class="src-opts">
+              <label class="src-opt"><input type="radio" name="idg-src" value="ISC" checked><span class="src-box"><span class="src-dot" aria-hidden="true"></span><b>ISC</b><small>Covers Human Fabric and Agentic Fabric.</small><span class="src-logo"><img src="../img/logo-sailpoint.svg" alt="SailPoint" width="80" height="32"></span></span></label>
+              <label class="src-opt"><input type="radio" name="idg-src" value="IdentityIQ"><span class="src-box"><span class="src-dot" aria-hidden="true"></span><b>IdentityIQ</b><small>Its own server and its own API.</small><span class="src-logo"><img src="../img/logo-sailpoint.svg" alt="SailPoint" width="80" height="32"></span></span></label>
+              <label class="src-opt"><input type="radio" name="idg-src" value="Entra ID Governance"><span class="src-box"><span class="src-dot" aria-hidden="true"></span><b>Entra ID Governance</b><small>Microsoft Graph.</small><span class="src-logo"><img src="../img/logo-microsoft.svg" alt="Microsoft" width="84" height="18"></span></span></label>
+            </div>
+          </fieldset>
           <div class="w-actions">
             <!-- TODO: link the Identity governance widget update set (.xml) -->
             <a class="btn" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Download update set</a>
@@ -76,5 +85,20 @@
   </div>
 </footer>
 
+<script>
+  // Identity governance widget: carry the picked data source into the booking.
+  (function(){
+    var box=document.getElementById('idg-src');if(!box)return;
+    var card=box.closest('.wcard'),links=card.querySelectorAll('.w-actions a'),BASE='https://calendly.com/eberteo/new-meeting';
+    function update(){
+      var c=box.querySelector('input:checked'),src=c?c.value:'';
+      links.forEach(function(a){
+        var what=a.classList.contains('ghost')?'ServiceNow Share':'update set';
+        a.href=BASE+'?a1='+encodeURIComponent('Identity governance widget ('+what+') — data source: '+src);
+      });
+    }
+    box.addEventListener('change',update);window.addEventListener('pageshow',update);update();
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+[
+  {"id":"sailpoint-identity-security","name":"SailPoint Identity Security","for":["isc"]},
+  {"id":"sailpoint-identityiq","name":"SailPoint IdentityIQ","for":["iiq"]},
+  {"id":"sailpoint-entro","name":"SailPoint Entro","for":["isc"]}
+]

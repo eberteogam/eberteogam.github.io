@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SailPoint IdentityIQ: Agentic Identity Container, plugins and API collections — CLP</title>
-<meta name="description" content="For SailPoint IdentityIQ: the Agentic Identity Container (Docker or Podman), enhanced with SSD for multi-environment deployment, ready-to-use plugins for EmployeeWorks, verified API collections and fixed-fee engagements.">
+<title>SailPoint IdentityIQ: plugins, API collections and engagements — CLP</title>
+<meta name="description" content="For SailPoint IdentityIQ: ready-to-use plugins for EmployeeWorks, verified API collections and fixed-fee engagements, plus the Agentic Identity Container.">
 <link rel="canonical" href="https://eberteogam.github.io/services/sailpoint/iiq/">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,8 +34,6 @@
   a{color:inherit}
   a:focus-visible,button:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
   header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,28,62,.84);backdrop-filter:blur(12px);z-index:50}
   .site-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
   .wordmark{font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:22px;line-height:1;color:#fff;text-decoration:none;letter-spacing:-.01em}
@@ -46,14 +45,11 @@
   .btn:hover{background:#1683E2}
   .btn:active{transform:translateY(1px)}
   nav.top .btn{padding:9px 16px;font-size:14px}
-  @media(max-width:760px){nav.top a.navlink{display:none}}
-
   /* ---- HERO ---- */
   .hero{padding:72px 0 60px;overflow-x:clip}
   .hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:center}
   @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:36px}}
   h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.3vw,40px);line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
-
   /* hero robot — our gradient glow on a faint grid */
   .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
   .bot-art{position:relative;width:min(314px,100%);margin:22px 0 0 10px;isolation:isolate}
@@ -63,12 +59,10 @@
   .bot-body{animation:bob 3.2s ease-in-out infinite}
   .bot-bulb{filter:drop-shadow(0 0 7px rgba(204,39,176,.9));animation:blink 1.6s ease-in-out infinite}
   .bot-shadow{opacity:.32;filter:blur(6px)}
-  .bot-drop{animation:drip 3.2s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-6px)}}
   @keyframes blink{50%{opacity:.45}}
   @keyframes drip{0%,40%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
   @media(max-width:560px){.bot-art{width:230px}}
-
   /* connection diagram — SailPoint hub */
   .lic-now{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 22px;padding:7px 8px 7px 16px;border-radius:999px;border:1px solid rgba(61,155,255,.45);background:rgba(61,155,255,.1)}
   .lic-now b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--text)}
@@ -82,10 +76,87 @@
   .hero-iiq .van-title{max-width:none;text-align:center;font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0}
   .hero-iiq .van{width:min(780px,100%);margin:30px auto 0}
   .hero-iiq .van-addon{margin:0 0 14px}
-  .hero-iiq .van-os{justify-content:flex-start}
   .van-sub{width:100%;text-align:center;margin:28px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--dim)}
   .hero-iiq .van-note{width:100%;text-align:center;margin:10px 0 0}
   .kit-demo{width:min(680px,100%);margin:0 auto 34px}
+  /* Services menu */
+  nav.top{position:relative}
+  .svc summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-family:var(--display);font-weight:700;font-size:14px;color:var(--text)}
+  .svc summary::-webkit-details-marker{display:none}
+  .svc summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+  .svc[open] summary{border-color:var(--blue2);background:rgba(61,155,255,.12)}
+  .svc summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+  .svc-pop{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;padding:8px;border-radius:14px;border:1px solid var(--line2);background:#0A2550;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .svc-pop a{display:block;padding:10px 12px;border-radius:9px;font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--text);text-decoration:none}
+  .svc-pop a:hover,.svc-pop a:focus-visible{background:rgba(61,155,255,.15);outline:none}
+  /* API collection card: collection, its plugins (conversation on every row), bundle */
+  .kit .kit-ccard{margin-top:22px;padding:26px 28px}
+  .kit-part{padding:20px 0;border-bottom:1px solid var(--line)}
+  .kit-part-first{padding-top:0}
+  .kit-stat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px}
+  .kit-stat span{display:inline-flex;align-items:center;gap:7px}
+  .kit-stat b{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:var(--text)}
+  .kit-stat .kit-dot{width:11px;height:11px}
+  .kit-stat em{font-style:normal;font-family:var(--display);font-weight:700;font-size:17px;color:var(--text)}
+  .kit-part-sub{margin-top:6px;font-size:14.5px;color:var(--muted)}
+  .kit-part .kit-get{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:14px;margin-top:16px}
+  .kit-ccard .kit-big{display:flex;align-items:center;gap:14px;margin:0;padding:12px 18px 12px 12px;border-radius:16px;background:#fff;color:#11151C;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+  .kit-ccard .kit-big:hover{transform:translateY(-2px);box-shadow:0 0 0 3px var(--blue2),0 14px 34px rgba(0,0,0,.4);text-decoration:none}
+  .kit-ccard .kit-big:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+  .kb-logo{flex:0 0 auto;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F2F4F8;overflow:hidden}
+  .kb-logo img{height:34px;width:auto;max-width:none}
+  .kb-txt{display:grid;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.15}
+  .kb-txt small{font-family:var(--body);font-weight:600;font-size:12.5px;color:#5B6576}
+  .kit-ccard .kit-big svg{width:24px;height:24px;margin-left:auto;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:600px){.kit-part .kit-get{grid-template-columns:1fr}}
+  .kit-part h5{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+  .kit-part h5 span{display:block;margin-top:4px;font-family:var(--body);font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .kit-part .kit-get{margin-top:12px}
+  .kit-part .kit-list{margin-top:10px;border-top:0}
+  .kit-part .kit-row{grid-template-columns:minmax(0,210px) minmax(0,1fr) auto;align-items:start;padding:16px 0}
+  .kit-part .kit-row:last-child{border-bottom:0}
+  .kit-part .kit-pname{padding-top:6px}
+  .kit-part .kit-chat{grid-column:auto;margin:0}
+  .kit-part .kit-side{padding-top:4px}
+  .kit-ccard .kit-plug{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 13px;border-radius:9px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:13.5px;text-decoration:none}
+  .kit-ccard .kit-plug:hover{background:#1683E2;text-decoration:none}
+  .kit-ccard .kit-plug svg{width:15px;height:15px}
+  .kit-ccard .kit-bundle{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px;padding:13px 18px;border-radius:12px;border:1px solid var(--blue2);background:rgba(61,155,255,.12);color:var(--text);font-family:var(--display);font-weight:800;font-size:15px;text-decoration:none}
+  .kit-ccard .kit-bundle:hover{background:rgba(61,155,255,.22);text-decoration:none}
+  .kit-addon-row .kit-desc{padding-top:6px}
+  .kit>.kit-legend{margin-top:14px}
+  @media(max-width:900px){.kit-part .kit-row{grid-template-columns:1fr;gap:10px}.kit .kit-ccard{padding:20px 16px}}
+  /* plugin Q&A */
+  .kit-chat{grid-column:2;display:grid;gap:6px;margin-top:-2px}
+  .kc-q{justify-self:end;max-width:85%;padding:7px 12px;border-radius:12px 12px 3px 12px;background:#3D3E78;color:#fff;font-size:13.5px;line-height:1.45}
+  .kc-a{justify-self:start;max-width:92%;padding:8px 12px;border-radius:12px 12px 12px 3px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--dim);font-size:13.5px;line-height:1.5}
+  .kc-who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:2px}
+  @media(max-width:900px){.kit-chat{grid-column:auto}}
+  /* collection downloads */
+  .kit-get{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+  /* readiness */
+  .ready h2,.ready h1{text-align:center}
+  .hero.ready h1{font-size:clamp(30px,4vw,48px);line-height:1.12}
+  .ready img{display:block;width:min(1000px,100%);height:auto;margin:30px auto 0}
+  .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:600px){.offers{grid-template-columns:1fr}}
+  /* free call + advisory */
+  .call-adv{display:grid;gap:3px;width:100%;margin-top:10px;padding-top:14px;border-top:1px dashed var(--line2)}
+  .call-adv-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .call-adv b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--text)}
+  .call-adv span:not(.call-adv-k){font-size:13.5px;color:var(--dim)}
+  .call-adv a{font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue2);text-decoration:none}
+  .call-adv a:hover{text-decoration:underline}
+  /* IIQ to ISC Migration page */
+  .mig-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:center}
+  @media(max-width:920px){.mig-grid{grid-template-columns:1fr}}
+  .mig-back{display:inline-block;margin-bottom:18px;font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+  .mig-back:hover{color:var(--blue2)}
+  .mig-hero h1{font-size:clamp(36px,5vw,60px);line-height:1.05}
+  .mig-lead{margin-top:18px;max-width:56ch;font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--dim)}
+  .mig-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+  .mig-list li{padding:6px 14px;border-radius:999px;border:1px solid rgba(61,155,255,.4);background:rgba(61,155,255,.1);font-family:var(--display);font-weight:700;font-size:14px}
+  .mig-art svg{display:block;width:100%;height:auto;overflow:visible}
   .os-pick{margin-top:56px;text-align:center}
   .os-h{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em;margin-bottom:16px}
   .os-pick .van-addon{margin:0 auto 22px}
@@ -98,16 +169,19 @@
   .os-card .van-dl{display:flex;justify-content:center}
   @media(max-width:760px){.os-cards{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
   .demo-gif{margin:0}
+  .demo-title{margin:0 0 16px;text-align:center;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+  .ready-note{max-width:760px;margin:26px auto 0;text-align:center;font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--dim)}
   .demo-gif img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
   .demo-plug{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;padding:12px 16px;border:1px dashed rgba(61,155,255,.45);border-radius:14px;background:rgba(61,155,255,.08)}
   .demo-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .demo-plug code{font-family:var(--mono);font-size:14px;color:var(--text)}
   .demo-src{font-size:13px;color:var(--blue2)}
   .demo-plug .kit-counts{margin-left:auto}
-  .connects-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch;margin-top:28px}
+  .connects-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin-top:28px}
   @media(max-width:920px){.connects-grid{grid-template-columns:1fr}}
   .call-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 24px;text-align:center;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.035)}
   .call-card .step-art{max-width:190px;margin:0}
+  .call-art svg{display:block;width:100%;height:100%;overflow:visible;animation:float 5s ease-in-out infinite}
   .call-card h3{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.01em}
   .call-card p{font-size:15px;line-height:1.55;color:var(--dim)}
   .call-card .btn{margin-top:6px}
@@ -134,11 +208,9 @@
   @media(max-width:520px){.map{padding:14px 12px}.map-grid{grid-template-columns:minmax(0,1fr) 84px 74px;row-gap:8px}.node{padding:8px 9px;gap:8px;font-size:12.5px}.ni{width:26px;height:26px;border-radius:8px}.ni svg{width:14px;height:14px}.link em{font-size:8.5px;letter-spacing:0;text-transform:none;left:2px;right:2px}.hub{padding:12px 5px}.hub-p{font-size:9px;letter-spacing:-.02em;padding:5px 2px}.hub-m{font-size:8px;letter-spacing:0}}
   @media(max-width:400px){.ni{display:none}}
   @media(max-width:360px){.map-grid{grid-template-columns:minmax(0,1fr) 76px 66px}.node{font-size:11.5px;padding:7px}}
-
   /* ---- SECTIONS ---- */
   section.doc{padding:68px 0;border-top:1px solid var(--line)}
   h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.3vw,36px);letter-spacing:-.015em}
-
   /* coverage band — client quotes */
   .coverage{padding:60px 0 64px;border-top:1px solid var(--line)}
   .van{position:relative;width:min(760px,100%);margin:0 auto 32px}
@@ -147,25 +219,11 @@
   .van-logos{position:absolute;left:37%;top:20%;width:36%;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;padding:0;border-radius:12px;background:#E52349}
   .van-logos img{width:92%;height:auto;min-width:0;flex:0 0 auto}
   .van-logos img+img{width:76%}
-  .sep{border:0;border-top:1px solid var(--line);margin:60px 0}
   .van-title{max-width:720px;margin:0 0 22px;text-align:left;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.25;letter-spacing:-.01em}
   /* SailPoint plugins + API collections (data from the ServiceNow plugins/marketplace catalog) */
   .kit{margin-top:0;padding:26px 28px 28px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
   .kit-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px}
   .kit-h{font-family:var(--display);font-weight:800;font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.015em}
-  .kit-tabs{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.2)}
-  .kit-tabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--dim);font-family:var(--display);font-weight:700;font-size:14.5px;cursor:pointer}
-  .kit-tabs button b{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px}
-  .kit-tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
-  .kit-tabs button[aria-selected="true"] b{background:rgba(255,255,255,.22)}
-  .kit-tabs button:focus-visible,.kit-filter button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
-  .kit-panel{margin-top:22px}
-  .kit-panel[hidden]{display:none}
-  .kit-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}
-  .kit-filter{display:flex;flex-wrap:wrap;gap:8px}
-  .kit-filter button{padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--dim);font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer}
-  .kit-filter button:hover{border-color:var(--blue2);color:var(--text)}
-  .kit-filter button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
   .kit-addon{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--dim);cursor:pointer}
   .kit-addon:hover{border-color:var(--blue2);color:var(--text)}
   .kit-addon input{position:absolute;opacity:0;width:1px;height:1px}
@@ -182,10 +240,7 @@
   .kit-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
   .kit-row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) auto;gap:8px 26px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line)}
   .kit-row[hidden]{display:none}
-  .kit-who{display:grid;gap:4px;min-width:0}
   .kit-pname{font-family:var(--mono);font-weight:500;font-size:14px;word-break:break-word}
-  .kit-lic{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
-  .kit-note{font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--blue2)}
   .kit-desc{font-size:14.5px;line-height:1.55;color:var(--dim)}
   .kit-side{display:flex;align-items:center;gap:18px;justify-self:end}
   .kit-counts{display:inline-flex;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
@@ -194,29 +249,11 @@
   .kit-dl{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue2);text-decoration:none;white-space:nowrap}
   .kit-dl:hover{text-decoration:underline}
   .kit-dl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .kit-intro{font-size:15px;color:var(--muted)}
-  .kit-cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
   .kit-ccard{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
   .kit-ccard h4{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2}
   .kit-ccard .kit-dl{margin-top:16px;align-self:flex-start}
-  .kit-detail{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-  .kit-math{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-  .kit-math span{display:inline-flex;align-items:center;gap:7px}
-  .kit-math b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1;color:var(--text)}
-  .kit-samples{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
-  .kit-samples summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--dim)}
-  .kit-samples summary::-webkit-details-marker{display:none}
-  .kit-samples summary::before{content:"";width:7px;height:7px;border:solid #B07CFF;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
-  .kit-samples[open] summary::before{transform:rotate(45deg)}
-  .kit-samples ul{list-style:none;margin:0;padding:2px 14px 12px;display:grid;gap:10px}
-  .kit-samples li{display:grid;gap:3px;padding-left:12px;border-left:2px solid rgba(176,124,255,.5)}
-  .kit-samples q{font-size:14.5px;line-height:1.45;color:var(--text)}
-  .kit-samples code{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-  .kit-make{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);font-size:14.5px;line-height:1.5;color:var(--dim)}
-  .kit-make b{color:var(--text)}
-  @media(max-width:900px){.kit-cgrid{grid-template-columns:1fr}.kit-row{grid-template-columns:1fr;gap:8px}.kit-side{justify-self:start}}
-  @media(max-width:600px){.kit{padding:20px 16px}.kit-tabs{width:100%}.kit-tabs button{flex:1;justify-content:center;padding:8px 10px}}
-  .van-os{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 auto}
+  @media(max-width:900px){.kit-row{grid-template-columns:1fr;gap:8px}.kit-side{justify-self:start}}
+  @media(max-width:600px){.kit{padding:20px 16px}}
   .van-dl{display:inline-flex;align-items:center;gap:9px}
   .van-addon{display:flex;width:fit-content;align-items:center;gap:10px;margin:-18px auto 16px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--dim);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
   .van-addon:hover{border-color:var(--blue2);color:var(--text)}
@@ -248,104 +285,18 @@
   .sits-viewport:hover .sits.loop,.sits-viewport:focus-within .sits.loop{animation-play-state:paused!important}
   @keyframes sits-scroll{to{transform:translateX(-50%)}}
   @media(max-width:560px){.sits.loop .sit{flex-basis:250px}}
-
-  /* services + pricing — cards on the right, the robot keeps your pick */
-  .price-grid{display:grid;grid-template-columns:292px minmax(0,1fr);gap:40px;align-items:start}
-  .price-side{position:sticky;top:84px;display:flex;flex-direction:column;align-items:center;gap:12px}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* services + pricing — cards on the right{display:grid;grid-template-columns:292px minmax(0,1fr);gap:40px;align-items:start}
   #services{overflow-x:clip}
-  .pick-art{position:relative;width:min(244px,100%);isolation:isolate}
-  .pick-art::before{content:"";position:absolute;inset:-6% -14%;z-index:-1;background:linear-gradient(90deg,#0071CE,#CC27B0);opacity:.14;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
-  .pick-art svg{display:block;width:100%;height:auto;overflow:visible}
-  .pick-bot{animation:bob 3.6s ease-in-out infinite}
-  .pick-sign{transform-box:fill-box;transform-origin:100% 100%;animation:sway 3.6s ease-in-out infinite}
-  .pick-wave{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.8s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
   @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
-  .pick-art.cheer .pick-bot{animation:hop .55s cubic-bezier(.3,1.5,.5,1)}
-  .pick-art.cheer .pick-wave{animation:wave .26s ease-in-out 2}
-  .pick-art.cheer .bot-bulb{animation:flash .55s ease}
   @keyframes hop{40%{transform:translateY(-14px)}}
   @keyframes flash{40%{filter:drop-shadow(0 0 18px #E17FD2)}}
-
-  .pick-card{width:100%;padding:16px 16px 14px;border-radius:18px;border:1px solid transparent;background:linear-gradient(rgba(9,34,72,.97),rgba(7,28,60,.97)) padding-box,var(--grad) border-box;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-  .pc-title{font-family:var(--display);font-weight:800;font-size:17px}
-  .pc-empty{font-size:14px;color:var(--muted);padding:8px 0 14px}
-  .pick-card.ready .pc-empty{display:none}
-  .pc-list{list-style:none;margin:6px 0 12px;max-height:190px;overflow-y:auto;scrollbar-width:thin}
-  .pc-list li{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-  .pc-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pc-x{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
-  .pc-x:hover{color:var(--text);border-color:var(--magenta2)}
-  .pc-foot{display:flex;flex-direction:column;gap:12px}
-  .pc-short{display:none}
-  .pick-card .btn{width:100%;text-align:center}
-  .pick-card:not(.ready) .btn{background:rgba(255,255,255,.06);border:1px solid var(--line2);box-shadow:none;color:var(--muted)}
-
-  .menu{background:linear-gradient(rgba(9,34,72,.97),rgba(7,28,60,.97)) padding-box,var(--grad) border-box;border:1px solid transparent;border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 70px rgba(0,113,206,.14)}
-  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
-  .tile{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
-  .tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.055);box-shadow:0 14px 30px rgba(0,0,0,.32)}
-  .tile.on{border-color:transparent;background:linear-gradient(rgba(14,46,94,.98),rgba(14,46,94,.98)) padding-box,var(--grad) border-box}
-  .tile:has(.mchk:focus-visible){outline:2px solid var(--blue2);outline-offset:3px}
-  .mchk{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .tiles .tile{display:block;min-height:150px;padding:24px 26px 26px}
-  .t-head{display:flex;align-items:center;gap:18px}
-  .tiles .t-head{flex-direction:column;align-items:flex-start;gap:18px}
-  .tiles .t-foot{position:absolute;top:27px;right:24px}
-  .mi{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(61,155,255,.1);border:1px solid rgba(61,155,255,.28)}
-  .mi svg{width:19px;height:19px;stroke:url(#ig);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .mname{display:block;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.45}
-  .mdesc{display:block;margin:12px 0 16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
-  .t-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px}
-  .mprice{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.2;color:var(--dim);white-space:nowrap}
-  .mprice small{display:block;margin-bottom:2px;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .t-add{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);background:rgba(255,255,255,.04);transition:background .18s,border-color .18s}
-  .t-add::before,.t-add::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2px;margin:-1px 0 0 -6.5px;border-radius:2px;background:var(--dim)}
-  .t-add::after{transform:rotate(90deg)}
-  .tile:hover .t-add{border-color:var(--blue2)}
-  .tile.on .t-add{background:var(--grad);border-color:transparent}
-  .tile.on .t-add::before{box-sizing:border-box;width:10px;height:17px;margin:-11px 0 0 -5px;background:none;border:solid #fff;border-width:0 3px 3px 0;border-radius:1px;transform:rotate(45deg)}
-  .tile.on .t-add::after{display:none}
-  .tile.strip{display:grid;grid-template-columns:40px minmax(0,1fr) auto 34px;gap:18px;align-items:center;margin-top:14px;padding:20px 24px}
-  .tile.strip .mdesc{margin:2px 0 0}
-  .tile.strip .mprice{text-align:right}
-
-  @media(max-width:920px){
-    .price-grid{grid-template-columns:1fr;gap:22px}
-    .price-side{display:contents}
-    .pick-art{order:1;justify-self:center;width:min(240px,100%)}
-    .menu{order:2}
-    .pick-card{order:3;position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;padding:10px 10px 10px 16px;border-radius:14px}
-    .pc-title,.pc-empty,.pc-list{display:none}
-    .pc-foot{flex:1;flex-direction:row;align-items:center;justify-content:space-between}
-    .pc-short{display:block;font-size:14px;color:var(--muted)}
-    .pc-short b{font-family:var(--display);color:var(--text)}
-    .pick-card .btn{width:auto;padding:10px 18px;font-size:14px;white-space:nowrap}
-  }
-  @media(max-width:600px){
-    .menu{padding:12px}
-    .tiles{grid-template-columns:1fr;gap:10px}
-    .tile{padding:16px}
-    .tiles .tile{min-height:0;padding:18px}
-    .tiles .t-head{flex-direction:row;align-items:center;gap:14px;padding-right:48px}
-    .tiles .t-foot{top:50%;right:18px;transform:translateY(-50%)}
-    .mprice{font-size:14.5px}
-    .tile.strip{grid-template-columns:minmax(0,1fr) 34px;gap:12px 12px;padding:16px}
-    .tile.strip .t-body{grid-column:1 / -1}
-    .tile.strip .mprice{text-align:left}
-    .tile.strip .mi{display:none}
-  }
-
   /* how it runs — four pictures */
   .step-art{position:relative;display:block;width:100%;max-width:210px;aspect-ratio:64 / 78;margin-bottom:12px;isolation:isolate}
   .step-art::before{content:"";position:absolute;inset:6% 2% 10%;z-index:-1;border-radius:24px;background:linear-gradient(90deg,#0071CE,#CC27B0);opacity:.16;-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
   .step-art img{display:block;width:100%;height:100%;object-fit:contain;animation:float 5s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
   @keyframes float{50%{transform:translateY(-7px)}}
-  @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.step::after{display:none}}
-  @media(max-width:520px){.steps{grid-template-columns:1fr;gap:14px}.step{flex-direction:row;align-items:center;gap:16px;text-align:left;padding:14px 18px}.step-art{width:86px;flex:0 0 86px;margin-bottom:0}.step h3{font-size:16.5px}}
-
+  @media(max-width:520px){.step-art{width:86px;flex:0 0 86px;margin-bottom:0}}
   /* proof */
   .proof{margin-top:28px}
   .proof-row{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -354,11 +305,9 @@
   .proof-row .v{font-size:15px;color:var(--dim)}
   .proof-row .v a{color:var(--blue2)}
   @media(max-width:640px){.proof-row{grid-template-columns:1fr;gap:4px}}
-
   footer.site{border-top:1px solid var(--line);padding:24px 0 42px}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
   .foot-inner p,.foot-inner a{font-family:var(--mono);font-size:12px;color:var(--muted)}
-
   /* ---- CLP BOT ---- */
   .clpbot-fab{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.02em;color:#fff;background:#000;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.5);transition:transform .15s}
   .clpbot-fab:hover{transform:translateY(-2px)}
@@ -422,221 +371,88 @@
 
 <header class="site">
   <div class="site-inner">
-    <a class="wordmark" href="#top" aria-label="CLP">CLP<span class="wm-star" aria-hidden="true">★</span></a>
+    <a class="wordmark" href="../index.html" aria-label="CLP">CLP<span class="wm-star" aria-hidden="true">★</span></a>
+    <nav class="top" aria-label="Main">
+      <details class="svc">
+        <summary>Services</summary>
+        <div class="svc-pop"><a href="../container/index.html">Agentic Identity Container</a><a href="../migration/index.html">IIQ to ISC Migration</a></div>
+      </details>
+    </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO (IdentityIQ): the Agentic Identity Container across the full width -->
-  <section class="hero hero-iiq">
+  <!-- HERO (IdentityIQ) -->
+  <section class="hero hero-iiq ready">
     <div class="wrap">
-        <p class="lic-now"><b id="lic-name">IdentityIQ</b><a id="lic-change" class="lic-btn" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Change license</a></p>
-        <div class="dock">
-          <h1 class="van-title">Agentic Identity Container</h1>
-          <figure class="van">
-            <img src="../img/van.png" alt="Our character loads a box into a van carrying the Docker and Podman logos" width="1200" height="588">
-            <span class="van-logos"><img src="../img/logo-podman.svg" alt="Podman"><img src="../img/logo-docker.svg" alt="Docker"></span>
-          </figure>
-        </div>
-        <p class="van-sub">Enhanced with SSD for multi-environment deployment.</p>
-        <p class="van-note">Package includes a sanitized container file and a sanitized CI/CD pipeline.<br>Does not include an IIQ license, IIQ assets or SSD assets.</p>
-        <div class="os-pick">
-          <h2 class="os-h">Pick your system</h2>
-          <label class="van-addon"><input type="checkbox" id="van-vc"><span class="van-box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg></span>Add automated version control</label>
-          <div class="os-cards" role="group" aria-label="Download the package">
-          <article class="os-card">
-            <div class="os-art"><svg class="os-svg" viewBox="0 0 260 300" role="img" aria-label="Our character proudly holds the Red Hat logo up high"><ellipse cx="130" cy="290" rx="62" ry="6" fill="#000" opacity=".35"/><rect x="104" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><rect x="136" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M92 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9H96c-3 0-4-1-4-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><path d="M134 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9h-14c-3 0-5-1-5-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><rect x="98" y="126" width="64" height="106" rx="30" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M104 146C84 160 80 180 98 194" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M104 146C84 160 80 180 98 194" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><circle cx="98" cy="196" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M156 146C182 128 198 98 204 70" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M156 146C182 128 198 98 204 70" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><ellipse cx="130" cy="78" rx="40" ry="48" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><ellipse cx="117" cy="82" rx="8" ry="11" fill="#000"/><ellipse cx="143" cy="82" rx="8" ry="11" fill="#000"/><circle cx="121" cy="75" r="3.2" fill="#fff"/><circle cx="147" cy="75" r="3.2" fill="#fff"/><path d="M106 64q11-8 22-2" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M136 60q12-9 24 0" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M116 102q14 13 28 0" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/><image href="../img/os-rhel.png" x="156" y="8" width="100" height="75"/><circle cx="204" cy="72" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/></svg></div>
-            <a class="btn van-dl" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>RHEL</a>
-          </article>
-          <article class="os-card">
-            <div class="os-art"><svg class="os-svg" viewBox="0 0 260 300" role="img" aria-label="Our character peeks over the Windows logo, holding it with both hands"><ellipse cx="130" cy="290" rx="62" ry="6" fill="#000" opacity=".35"/><rect x="104" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><rect x="136" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M92 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9H96c-3 0-4-1-4-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><path d="M134 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9h-14c-3 0-5-1-5-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><rect x="98" y="126" width="64" height="106" rx="30" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M104 144C90 152 80 164 76 178" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M104 144C90 152 80 164 76 178" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><path d="M156 144C170 152 180 164 184 178" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M156 144C170 152 180 164 184 178" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><ellipse cx="130" cy="78" rx="40" ry="48" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><ellipse cx="117" cy="82" rx="8" ry="11" fill="#000"/><ellipse cx="143" cy="82" rx="8" ry="11" fill="#000"/><circle cx="119" cy="79" r="3.2" fill="#fff"/><circle cx="145" cy="79" r="3.2" fill="#fff"/><path d="M106 66q11-6 22 0" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M132 66q11-6 22 0" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M118 104q12 9 24 0" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/><image href="../img/os-windows.png" x="72" y="118" width="116" height="116"/><circle cx="76" cy="180" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><circle cx="184" cy="180" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/></svg></div>
-            <a class="btn van-dl" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows Server Core</a>
-          </article>
-          <article class="os-card">
-            <div class="os-art"><svg class="os-svg" viewBox="0 0 260 300" role="img" aria-label="Our character balances the Debian swirl on one hand and waves with the other"><ellipse cx="130" cy="290" rx="62" ry="6" fill="#000" opacity=".35"/><rect x="104" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><rect x="136" y="220" width="20" height="52" rx="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M92 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9H96c-3 0-4-1-4-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><path d="M134 282c0-10 8-14 19-14s17 3 17 9-4 9-17 9h-14c-3 0-5-1-5-4z" fill="#FFD347" stroke="#F0B504" stroke-width="4" stroke-linejoin="round"/><rect x="98" y="126" width="64" height="106" rx="30" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M102 146C82 150 62 150 46 142" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M102 146C82 150 62 150 46 142" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><circle cx="44" cy="142" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><path d="M158 146C180 130 192 104 196 84" fill="none" stroke="#F0B504" stroke-width="21" stroke-linecap="round"/><path d="M158 146C180 130 192 104 196 84" fill="none" stroke="#FFD347" stroke-width="12" stroke-linecap="round"/><circle cx="196" cy="82" r="10" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><ellipse cx="130" cy="78" rx="40" ry="48" fill="#FFD347" stroke="#F0B504" stroke-width="4"/><ellipse cx="117" cy="82" rx="8" ry="11" fill="#000"/><ellipse cx="143" cy="82" rx="8" ry="11" fill="#000"/><circle cx="115" cy="76" r="3.2" fill="#fff"/><circle cx="141" cy="76" r="3.2" fill="#fff"/><path d="M104 62q12-10 24-2" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M134 64q11-6 22 0" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/><path d="M118 100q12 12 24 0" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/><image href="../img/os-debian.png" x="12" y="54" width="64" height="78"/></svg></div>
-            <a class="btn van-dl" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Debian</a>
-          </article>
-          </div>
-        </div>
+        <p class="lic-now"><b id="lic-name">IdentityIQ</b><a id="lic-change" class="lic-btn" href="../isc/index.html" title="Switch to Identity Security Cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 0-14.2-5"/><path d="M5.4 3v4h4"/><path d="M4 12a8 8 0 0 0 14.2 5"/><path d="M18.6 21v-4h-4"/></svg>Switch license</a></p>
+      <h1>Are your human identities ready for Agentic Identity Governance?</h1>
+      <img src="../img/workforce.png" alt="Our characters as a whole workforce: a surveyor, a gardener, a pilot, a technician, a manager, a nurse and a carpenter" width="1300" height="612">
+      <p class="ready-note">Most SaaS platforms are moving their licensing to a per-user model, so the right discovery and governance of your identities is more valuable than ever. Save real money by provisioning and deprovisioning the right licenses.</p>
     </div>
   </section>
 
-  <!-- COVERAGE -->
-  <section class="coverage" id="coverage">
+  <!-- API COLLECTIONS AND PLUGINS -->
+  <section class="coverage" id="catalog">
     <div class="wrap">
-      <h2>Sound familiar? — The solution is below</h2>
-      <div class="sits-viewport" id="sits-viewport">
-      <div class="sits">
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Employees want to request access in chat.</p><span class="sit-a">SailPoint plugins</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every access request becomes a manual ticket.</p><span class="sit-a">ServiceNow catalog</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Audit wants proof of who can access what.</p><span class="sit-a">CMDB ownership</span></div>
-        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every IdentityIQ environment is built by hand.</p><span class="sit-a">Agentic Identity Container</span></div>
-      </div>
-      </div>
-      <hr class="sep">
       <div class="kit">
         <div class="kit-demo">
+      <div class="demo-wrap">
+      <h3 class="demo-title">Agentic AI in Identities</h3>
       <figure class="demo-gif">
         <img id="demo-img" src="../img/teams-demo-iiq.gif" alt="Demo: in a Teams chat, an employee asks the CLP BOT which access reviews they owe. The bot lists two IdentityIQ reviews with items left and due dates, and offers to open them in IdentityIQ." width="720" height="480">
         <figcaption class="demo-plug">
           <span class="demo-k">Plugin used</span>
           <code>sp_my_access_reviews</code>
-          <span class="demo-src">SailPoint IdentityIQ · via clp_iiq_bridge</span>
           <span class="kit-counts" aria-label="3 HTTP actions, 1 compound action, 1 conversational process"><span>3<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span>
         </figcaption>
       </figure>
+      </div>
         </div>
         <div class="kit-top">
-          <h3 class="kit-h">SailPoint plugins and API collections</h3>
-          <div class="kit-tabs" role="tablist" aria-label="Plugins or API collections">
-            <button type="button" role="tab" id="kit-t2" aria-controls="kit-p2" aria-selected="true">API collections <b id="kit-n2">1</b></button>
-            <button type="button" role="tab" id="kit-t1" aria-controls="kit-p1" aria-selected="false" tabindex="-1">Plugins <b id="kit-n1">5</b></button>
+          <h3 class="kit-h">SailPoint API collections and plugins</h3>
+          <label class="kit-addon"><input type="checkbox" id="kit-irm"><span class="kit-box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg></span>Tracked by IRM/ITSM</label>
+        </div>
+        <p class="kit-legend" aria-label="Legend"><span><i class="kit-dot h"></i>HTTP actions</span><span><i class="kit-dot c"></i>Compound actions</span><span><i class="kit-dot p"></i>Conversational process</span></p>
+        <article class="kit-ccard">
+          <div class="kit-part kit-part-first">
+            <h5>API collection</h5>
+            <p class="kit-stat" aria-label="12 HTTP endpoints, 4 conversational processes"><span><b>12</b><i class="kit-dot h"></i></span><span><b>4</b><i class="kit-dot p"></i></span><em>Create over 4 customized plugins with these endpoints.</em></p>
+            <p class="kit-part-sub">For your developers: test the endpoints and build your own plugins.</p>
+            <div class="kit-get"><a class="kit-dl kit-big" href="https://calendly.com/eberteo/new-meeting" data-ref="collection_sailpoint-identityiq_bruno" target="_blank" rel="noopener"><span class="kb-logo"><img src="../img/logo-bruno.png" alt="" width="34" height="31"></span><span class="kb-txt"><small>Download for</small>Bruno</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a><a class="kit-dl kit-big" href="https://calendly.com/eberteo/new-meeting" data-ref="collection_sailpoint-identityiq_postman" target="_blank" rel="noopener"><span class="kb-logo"><img src="../img/logo-postman-icon.svg" alt="" width="34" height="34"></span><span class="kb-txt"><small>Download for</small>Postman</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
           </div>
-        </div>
-        <div class="kit-panel" id="kit-p2" role="tabpanel" aria-labelledby="kit-t2">
-          <p class="kit-intro">Verified collections for Bruno and Postman, for your SailPoint license.</p>
-          <div class="kit-cgrid">
-            <article class="kit-ccard">
-              <h4>SailPoint IdentityIQ</h4>
-              <p class="kit-math"><span><b>12</b><i class="kit-dot h"></i>HTTP endpoints</span><span><b>4</b><i class="kit-dot p"></i>conversational processes</span></p>
-              <details class="kit-samples">
-                <summary>See the conversation samples (4)</summary>
-                <ul>
-                  <li><q>I need access to the finance share</q><code>sp_request_access</code></li>
-                  <li><q>Where is my access request?</q><code>sp_request_status</code></li>
-                  <li><q>What’s waiting on me?</q><code>sp_access_approvals</code></li>
-                  <li><q>Which access reviews do I owe?</q><code>sp_my_access_reviews</code></li>
-                </ul>
-              </details>
-              <p class="kit-make">You can create over <b>4</b> customized plugins with these endpoints.</p>
-              <a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="collection_sailpoint-identityiq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the collection</a>
-            </article>
+          <div class="kit-part">
+            <h5>Ready-to-use plugins <span>Import into EmployeeWorks as they are. Each one runs this conversation.</span></h5>
+            <ul class="kit-list">
+              <li class="kit-row">
+                <span class="kit-pname">sp_request_access</span>
+                <div class="kit-chat"><p class="kc-q">I need access to the finance share</p><p class="kc-a"><span class="kc-who">CLP BOT</span>I found Finance Share (Read) and Finance Share (Write). Which one do you need? Your request goes to your manager first, then the Finance data owner.</p></div>
+                <div class="kit-side"><span class="kit-counts" aria-label="3 HTTP actions, 1 compound actions, 1 conversational process"><span>3<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl kit-plug" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_request_access" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Plugin</a></div>
+              </li>
+              <li class="kit-row">
+                <span class="kit-pname">sp_request_status</span>
+                <div class="kit-chat"><p class="kc-q">Where is my access request?</p><p class="kc-a"><span class="kc-who">CLP BOT</span>Your Finance Share (Read) request is waiting on the Finance data owner. Your manager approved it yesterday.</p></div>
+                <div class="kit-side"><span class="kit-counts" aria-label="2 HTTP actions, 1 compound actions, 1 conversational process"><span>2<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl kit-plug" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_request_status" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Plugin</a></div>
+              </li>
+              <li class="kit-row">
+                <span class="kit-pname">sp_access_approvals</span>
+                <div class="kit-chat"><p class="kc-q">What’s waiting on me?</p><p class="kc-a"><span class="kc-who">CLP BOT</span>3 requests need your approval: Salesforce Admin, VPN Contractor and Finance Share (Read). Approve or reject each one here.</p></div>
+                <div class="kit-side"><span class="kit-counts" aria-label="4 HTTP actions, 1 compound actions, 1 conversational process"><span>4<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl kit-plug" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_access_approvals" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Plugin</a></div>
+              </li>
+              <li class="kit-row">
+                <span class="kit-pname">sp_my_access_reviews</span>
+                <div class="kit-chat"><p class="kc-q">Which access reviews do I owe?</p><p class="kc-a"><span class="kc-who">CLP BOT</span>You owe 2: Q4 Finance applications (18 of 42 items left, due Dec 5) and Privileged access (3 of 9 left, due in 2 days). Finish them in SailPoint.</p></div>
+                <div class="kit-side"><span class="kit-counts" aria-label="3 HTTP actions, 1 compound actions, 1 conversational process"><span>3<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl kit-plug" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_my_access_reviews" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Plugin</a></div>
+              </li>
+              <li class="kit-row kit-addon-row">
+                <span class="kit-pname">clp_iiq_bridge</span>
+                <p class="kit-desc">IdentityIQ add-on that exposes approval and certification endpoints for the plugins above.</p>
+                <div class="kit-side"><span class="kit-tag">IIQ add-on</span><a class="kit-dl kit-plug" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_clp_iiq_bridge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Add-on</a></div>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div class="kit-panel" id="kit-p1" role="tabpanel" aria-labelledby="kit-t1">
-          <div class="kit-bar">
-            <label class="kit-addon"><input type="checkbox" id="kit-irm"><span class="kit-box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg></span>Tracked by IRM/ITSM</label>
-            <p class="kit-legend" aria-label="Legend"><span><i class="kit-dot h"></i>HTTP</span><span><i class="kit-dot c"></i>Compound</span><span><i class="kit-dot p"></i>Conversational</span></p>
-          </div>
-          <ul class="kit-list">
-            <li class="kit-row" data-l="sailpoint-identity-security sailpoint-identityiq">
-              <div class="kit-who"><span class="kit-pname">sp_request_access</span><span class="kit-lic">Identity Security · IdentityIQ</span><span class="kit-note">Human Fabric ✓ · IIQ ✓ via LCM workflow</span></div>
-              <p class="kit-desc">Employees say “I need access to the finance share,” find the right item and request it. It follows the normal approval path.</p>
-              <div class="kit-side"><span class="kit-counts" aria-label="3 HTTP actions, 1 compound actions, 1 conversational process"><span>3<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_request_access" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a></div>
-            </li>
-            <li class="kit-row" data-l="sailpoint-identity-security sailpoint-identityiq">
-              <div class="kit-who"><span class="kit-pname">sp_request_status</span><span class="kit-lic">Identity Security · IdentityIQ</span><span class="kit-note">Human Fabric ✓ · IIQ via workflow results or bridge</span></div>
-              <p class="kit-desc">Employees ask “Where is my access request?” and see where it stands and who it’s waiting on.</p>
-              <div class="kit-side"><span class="kit-counts" aria-label="2 HTTP actions, 1 compound actions, 1 conversational process"><span>2<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_request_status" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a></div>
-            </li>
-            <li class="kit-row" data-l="sailpoint-identity-security sailpoint-identityiq">
-              <div class="kit-who"><span class="kit-pname">sp_access_approvals</span><span class="kit-lic">Identity Security · IdentityIQ</span><span class="kit-note">Human Fabric ✓ · IIQ via bridge</span></div>
-              <p class="kit-desc">Approvers ask “What’s waiting on me?” and approve or reject in the chat.</p>
-              <div class="kit-side"><span class="kit-counts" aria-label="4 HTTP actions, 1 compound actions, 1 conversational process"><span>4<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_access_approvals" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a></div>
-            </li>
-            <li class="kit-row" data-l="sailpoint-identity-security sailpoint-identityiq">
-              <div class="kit-who"><span class="kit-pname">sp_my_access_reviews</span><span class="kit-lic">Identity Security · IdentityIQ</span><span class="kit-note">Human Fabric ✓ · IIQ via bridge</span></div>
-              <p class="kit-desc">Reviewers ask “Which access reviews do I owe?” and get progress plus a link to finish them.</p>
-              <div class="kit-side"><span class="kit-counts" aria-label="3 HTTP actions, 1 compound actions, 1 conversational process"><span>3<i class="kit-dot h"></i></span><span>1<i class="kit-dot c"></i></span><span>1<i class="kit-dot p"></i></span></span><a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_sp_my_access_reviews" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a></div>
-            </li>
-            <li class="kit-row" data-l="sailpoint-identityiq">
-              <div class="kit-who"><span class="kit-pname">clp_iiq_bridge</span><span class="kit-lic">IdentityIQ</span><span class="kit-note">IdentityIQ 8.5/9.0</span></div>
-              <p class="kit-desc">Not a chat plugin: the IIQ JAR exposing approvals and certification REST endpoints that powers the “via bridge” rows above.</p>
-              <div class="kit-side"><span class="kit-tag">IIQ bridge</span><a class="kit-dl" href="https://calendly.com/eberteo/new-meeting" data-ref="plugin_clp_iiq_bridge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a></div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES AND PRICING -->
-  <section class="doc" id="services">
-    <div class="wrap price-grid">
-      <div class="price-side">
-        <h2 class="sr-only">Pick what you need.</h2>
-        <div class="pick-art" aria-hidden="true">
-          <svg viewBox="0 10 370 410">
-            <ellipse class="bot-shadow" cx="224" cy="404" rx="80" ry="11" fill="#000"/>
-            <g class="pick-bot">
-              <g class="pick-sign">
-                <line x1="104" y1="122" x2="141" y2="222" stroke="#F6F1E8" stroke-width="7" stroke-linecap="round"/>
-                <line x1="104" y1="122" x2="141" y2="222" stroke="#CFC6B4" stroke-width="4" stroke-linecap="round"/>
-                <g transform="rotate(4.5 112 80)">
-                  <rect x="18" y="32" width="188" height="96" rx="12" fill="#F6F1E8" stroke="#E4DCCB" stroke-width="2"/>
-                  <path d="M38 40l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z" fill="#CC27B0"/>
-                  <text x="112" y="80" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="24.5" letter-spacing="-.4" fill="#11151C">Pick what <tspan fill="#0071CE">you</tspan></text>
-                  <text x="112" y="112" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="24.5" letter-spacing="-.4" fill="#CC27B0">need.</text>
-                </g>
-                <polyline points="141,226 145,254 178,288" fill="none" stroke="#F6F1E8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="141,226 145,254 178,288" fill="none" stroke="#1F5FC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="141" cy="222" r="8.5" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              </g>
-              <line x1="224" y1="104" x2="224" y2="144" stroke="#F6F1E8" stroke-width="3"/>
-              <circle class="bot-bulb" cx="224" cy="95" r="9" fill="#CC27B0" stroke="#F6F1E8" stroke-width="2.5"/>
-              <polyline points="270,290 310,310 334,315" fill="none" stroke="#F6F1E8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="270,290 310,310 334,315" fill="none" stroke="#1F5FC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <g class="pick-wave">
-                <rect x="324" y="305" width="26" height="21" rx="8" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-                <path d="M334 311v9M340 311v9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <ellipse cx="160" cy="199" rx="6.5" ry="13" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="2.5"/>
-              <ellipse cx="288" cy="199" rx="6.5" ry="13" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="2.5"/>
-              <rect x="165" y="143" width="118" height="111" rx="23" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="174" y="151" width="36" height="30" rx="9" fill="#fff" opacity=".18"/>
-              <circle cx="199" cy="195" r="18" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle cx="249" cy="195" r="18" fill="#fff" stroke="#11151C" stroke-width="2"/>
-              <circle class="pick-eye" cx="201" cy="196" r="6.5" fill="#11151C"/>
-              <circle class="pick-eye" cx="251" cy="196" r="6.5" fill="#11151C"/>
-              <ellipse cx="180" cy="226" rx="10.5" ry="5.5" fill="#E17FD2"/>
-              <ellipse cx="268" cy="226" rx="10.5" ry="5.5" fill="#E17FD2"/>
-              <path d="M208 238q16 12 32 0" fill="none" stroke="#11151C" stroke-width="3" stroke-linecap="round"/>
-              <line x1="224" y1="254" x2="224" y2="270" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="190" y="361" width="19" height="31" rx="4" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="240" y="361" width="19" height="31" rx="4" fill="#1F5FC8" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="176" y="269" width="97" height="94" rx="18" fill="#3D86F0" stroke="#F6F1E8" stroke-width="3"/>
-              <rect x="207" y="279" width="34" height="5.5" rx="2.75" fill="#fff"/>
-              <rect x="207" y="288" width="34" height="5.5" rx="2.75" fill="#fff"/>
-              <rect x="207" y="297" width="34" height="5.5" rx="2.75" fill="#fff"/>
-            </g>
-          </svg>
-        </div>
-        <div class="pick-card" id="pick">
-          <div class="pc-title">Your pick</div>
-          <p class="pc-empty">Nothing picked yet</p>
-          <ul class="pc-list" id="pc-list"></ul>
-          <div class="pc-foot">
-            <span class="pc-short" id="pc-short" aria-live="polite">Nothing picked yet</span>
-            <a class="btn" id="pc-go" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Book a call</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu" id="menu">
-        <div class="tiles">
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="CMDB as the source of truth for ownership" data-short="CMDB ownership">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="mname">CMDB mapped for your machine service mapping and CI lifecycle Management</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="ServiceNow SailPoint integration — catalog item flows" data-short="ServiceNow catalog">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="mname">ServiceNow SailPoint Catalog integration for IIQ/ISC</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-          <label class="tile">
-            <input class="mchk" type="checkbox" value="IdentityIQ to ISC migration" data-short="IIQ to ISC">
-            <span class="t-head"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.5 9.5 4 4 0 0 0 7 19"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></span><span class="mname">IIQ to ISC migration</span></span>
-            <span class="t-foot"><span class="t-add" aria-hidden="true"></span></span>
-          </label>
-        </div>
-        <label class="tile strip">
-          <input class="mchk" type="checkbox" value="Advisory block" data-short="Advisory · 10 h">
-          <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-          <span class="t-body"><span class="mname">Architecture review - Consulting service</span></span>
-          <span class="mprice">10-hour blocks</span>
-          <span class="t-add" aria-hidden="true"></span>
-        </label>
+          <a class="kit-dl kit-bundle" href="https://calendly.com/eberteo/new-meeting" data-ref="bundle_sailpoint-identityiq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the collection + all 4 plugins</a>
+        </article>
       </div>
     </div>
   </section>
@@ -667,10 +483,29 @@
         </div>
       </div>
       <aside class="call-card">
-        <span class="step-art"><img src="../step-1-call.png" width="640" height="780" alt="A robot wearing a headset, taking a call" loading="lazy" decoding="async"></span>
-        <h3>Start with a free call</h3>
-        <p>We map what you run and what you need, then send a fixed-fee Statement of Work.</p>
-        <a class="btn" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Book the free call</a>
+        <span class="step-art call-art"><svg viewBox="40 0 300 448" role="img" aria-label="Our yellow character wearing a headset and ready to take your call">
+          <ellipse cx="180" cy="434" rx="100" ry="10" fill="#000" opacity=".3"/>
+          <rect x="140" y="320" width="28" height="96" rx="14" fill="#FFD347" stroke="#F0B504" stroke-width="5"/><rect x="190" y="320" width="28" height="96" rx="14" fill="#FFD347" stroke="#F0B504" stroke-width="5"/>
+          <path d="M126 424c0-14 12-20 26-20s24 4 24 12-6 12-24 12h-20c-4 0-6-1-6-4z" fill="#FFD347" stroke="#F0B504" stroke-width="5" stroke-linejoin="round"/><path d="M184 424c0-14 12-20 26-20s24 4 24 12-6 12-24 12h-20c-4 0-6-1-6-4z" fill="#FFD347" stroke="#F0B504" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M120 236c-24-14-30-50-12-84" fill="none" stroke="#F0B504" stroke-width="27" stroke-linecap="round"/><path d="M120 236c-24-14-30-50-12-84" fill="none" stroke="#FFD347" stroke-width="17" stroke-linecap="round"/><path d="M240 246c30-6 58-28 70-62" fill="none" stroke="#F0B504" stroke-width="27" stroke-linecap="round"/><path d="M240 246c30-6 58-28 70-62" fill="none" stroke="#FFD347" stroke-width="17" stroke-linecap="round"/>
+          <rect x="128" y="192" width="104" height="140" rx="46" fill="#FFD347" stroke="#F0B504" stroke-width="5"/>
+<ellipse cx="180" cy="128" rx="58" ry="70" fill="#FFD347" stroke="#F0B504" stroke-width="5"/>
+<ellipse cx="163" cy="134" rx="12" ry="16" fill="#000"/><ellipse cx="203" cy="134" rx="12" ry="16" fill="#000"/>
+<circle cx="168" cy="127" r="4.5" fill="#fff"/><circle cx="208" cy="127" r="4.5" fill="#fff"/>
+<path d="M148 108q14-9 28-3M188 105q14-9 28 1" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M164 166q20 16 40 0" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <path d="M116 118A62 76 0 0 1 244 118" fill="none" stroke="#2B2F3A" stroke-width="8" stroke-linecap="round"/>
+          <rect x="232" y="108" width="20" height="36" rx="9" fill="#2B2F3A"/>
+          <rect x="108" y="112" width="20" height="36" rx="9" fill="#2B2F3A"/>
+          <path d="M118 146c2 22 14 34 34 36" fill="none" stroke="#2B2F3A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="156" cy="182" r="7" fill="#3D9BFF" stroke="#2B2F3A" stroke-width="3"/>
+          <circle cx="106" cy="150" r="15" fill="#FFD347" stroke="#F0B504" stroke-width="5"/><circle cx="311" cy="178" r="15" fill="#FFD347" stroke="#F0B504" stroke-width="5"/>
+          <path d="M330 150q12 12 4 28M342 140q18 20 6 44" fill="none" stroke="#F6F1E8" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+        </svg></span>
+        <a class="btn" href="https://calendly.com/eberteo/new-meeting" target="_blank" rel="noopener">Start with a free call</a>
+        <div class="call-adv">
+          <span class="call-adv-k">Need advice after the call?</span>
+          <a href="https://calendly.com/eberteo/new-meeting?a1=Architecture%20review%3A%2010-hour%20advisory%20block" target="_blank" rel="noopener">Ask for an advisory block →</a>
+        </div>
       </aside>
       </div>
     </div>
@@ -685,6 +520,21 @@
         <div class="proof-row"><span class="k">Identity Security Cloud</span><span class="v"><a href="https://eberteogam.github.io/SailPoint/index.html">ISC notes</a> — human and machine identities, RBAC, access requests, policies, and the ServiceNow ↔ SailPoint integration</span></div>
         <div class="proof-row"><span class="k">CMDB · CSDM v5</span><span class="v"><a href="https://eberteogam.github.io/ServiceNow%20CMDB%20and%20CSDM.html">CMDB notes</a> — IRE identification and reconciliation, ingestion methods, CSDM application services</span></div>
         <div class="proof-row"><span class="k">Containers · deployment</span><span class="v"><a href="https://documenter.getpostman.com/view/12028505/2sAYHzFhes">Docker microservices, shipped</a> — round-robin load balancing, public API docs · <a href="https://eberteogam.github.io/DevOps%20Environments.html">DevOps notes</a> — Docker, WSL2, Git</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section class="coverage" id="coverage">
+    <div class="wrap">
+      <h2>Sound familiar? — The solution is above</h2>
+      <div class="sits-viewport" id="sits-viewport">
+      <div class="sits">
+        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Employees want to request access in chat.</p><span class="sit-a">SailPoint plugins</span></div>
+        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every access request becomes a manual ticket.</p><span class="sit-a">ServiceNow catalog</span></div>
+        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Audit wants proof of who can access what.</p><span class="sit-a">CMDB ownership</span></div>
+        <div class="sit"><span class="sit-mark" aria-hidden="true">&ldquo;</span><p class="sit-q">Every IdentityIQ environment is built by hand.</p><span class="sit-a">Agentic Identity Container</span></div>
+      </div>
       </div>
     </div>
   </section>
@@ -727,41 +577,6 @@
 </div>
 
 <script>
-
-  // Services — pick one or more. "Your pick" lists them and carries the selection into Calendly (a1).
-  // No prices on this page: fees are fixed but set on the call. The robot hops once per pick.
-  (function(){
-    var menu=document.getElementById('menu'),card=document.getElementById('pick'),
-        list=document.getElementById('pc-list'),
-        short=document.getElementById('pc-short'),go=document.getElementById('pc-go'),
-        art=document.querySelector('.pick-art'),BASE='https://calendly.com/eberteo/new-meeting';
-    var boxes=[].slice.call(menu.querySelectorAll('.mchk'));
-    function update(){
-      var names=[];
-      list.textContent='';
-      boxes.forEach(function(c){
-        c.closest('.tile').classList.toggle('on',c.checked);
-        if(!c.checked)return;
-        var n=c.getAttribute('data-short');
-        names.push(c.value);
-        var li=document.createElement('li'),name=document.createElement('span'),
-            x=document.createElement('button');
-        name.className='pc-n';name.textContent=n;
-        x.type='button';x.className='pc-x';x.textContent='×';x.setAttribute('aria-label','Remove '+n);
-        x.addEventListener('click',function(){c.checked=false;update();});
-        li.appendChild(name);li.appendChild(x);
-        list.appendChild(li);
-      });
-      card.classList.toggle('ready',names.length>0);
-      short.innerHTML=names.length?'<b>'+names.length+' picked</b>':'Nothing picked yet';
-      go.href=names.length?BASE+'?a1='+encodeURIComponent(names.join('; ')):BASE;
-    }
-    function cheer(){art.classList.remove('cheer');void art.getBoundingClientRect();art.classList.add('cheer');}
-    menu.addEventListener('change',function(e){update();if(e.target.checked)cheer();});
-    art.addEventListener('animationend',function(e){if(e.animationName==='hop')art.classList.remove('cheer');});
-    window.addEventListener('pageshow',update);
-    update();
-  })();
 
   // CLP BOT — SailPoint assistant. Worker source: clpbot-sailpoint/ (prompt mirrors services/sailpoint/clp-bot-kb.md).
   // POST {messages:[{role,content},...]} -> {reply} | {error}
@@ -820,7 +635,7 @@
     inEl.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
     chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-    try{if(sessionStorage.getItem(STORE)==='closed')toggle(false,false);}catch(e){}
+    if(!matchMedia('(min-width:900px)').matches){panel.hidden=true;fab.hidden=false;fab.setAttribute('aria-expanded','false');}else try{if(sessionStorage.getItem(STORE)==='closed')toggle(false,false);}catch(e){}
   })();
 </script>
 
@@ -855,29 +670,21 @@
 </script>
 <script>
 (function(){
+  // API collections and plugins: every download books a call for now and says what was picked
   var kit=document.querySelector('.kit');if(!kit)return;
-  var tabs=[].slice.call(kit.querySelectorAll('[role="tab"]'));
-  function select(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){select(t);});
-    t.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];select(n);n.focus();});
-  });
-  select(tabs[0]);
-  var irm=document.getElementById('kit-irm');
+  var irm=document.getElementById('kit-irm'),cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
   function sync(){kit.querySelectorAll('.kit-dl').forEach(function(a){
-    var ref=a.getAttribute('data-ref'),plugin=ref.indexOf('plugin_')===0;
-    var t=(plugin?'SailPoint plugin: '+ref.slice(7):'SailPoint API collection: '+ref.slice(11))+(plugin&&irm.checked?' + tracked by IRM/ITSM':'');
+    var ref=a.getAttribute('data-ref'),t;
+    if(ref.indexOf('plugin_')===0)t='SailPoint plugin: '+ref.slice(7)+(irm&&irm.checked?' + tracked by IRM/ITSM':'');
+    else if(ref.indexOf('bundle_')===0)t='SailPoint bundle: '+ref.slice(7)+' API collection + all its plugins'+(irm&&irm.checked?' + tracked by IRM/ITSM':'');
+    else{var c=ref.slice(11).split('_');t='SailPoint API collection: '+c[0]+(c[1]?' for '+cap(c[1]):'');}
     a.href='https://calendly.com/eberteo/new-meeting?a1='+encodeURIComponent(t);
   });}
-  irm.addEventListener('change',sync);sync();
-  var rows=kit.querySelectorAll('.kit-row');
-  var kf=kit.querySelector('.kit-filter');
-  if(kf)kf.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f');
-    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-    rows.forEach(function(r){r.hidden=!!f&&r.getAttribute('data-l').split(' ').indexOf(f)<0;});
-  });
+  if(irm)irm.addEventListener('change',sync);sync();
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){document.querySelectorAll('details.svc[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 </script>
 </body>
 </html>
